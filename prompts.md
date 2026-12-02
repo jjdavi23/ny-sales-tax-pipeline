@@ -1,6 +1,6 @@
-# AI prompt log
+# Prompts
 
-We're allowed to use AI on this project, and we're responsible for understanding everything it helped produce. Every prompt goes here — newest at the bottom.
+Every AI prompt we use on this project, newest at the bottom. We're allowed to use AI, and we're responsible for understanding everything it helped produce — so each entry records what we asked, what we used, and how we checked it.
 
 Commits that AI helped write also carry a `Co-Authored-By: Claude` line, so `git log` shows them too.
 
@@ -29,5 +29,13 @@ Commits that AI helped write also carry a `Co-Authored-By: Claude` line, so `git
 - **Tool:** Claude Code
 - **Prompt:** "confirm that you can read all 3 pages of the spec", then "yes add those to the readme" (adding the timeline, minimum technical requirements, and rubric)
 - **What it produced:** the Minimum technical requirements, Timeline, and Grading rubric sections of the README
+- **What we kept, changed, or rejected:**
+- **How we checked it:**
+
+### 2026-12-02 — Create requirements.md and prompts.md
+- **Who:** Joseph
+- **Tool:** Claude Code
+- **Prompt:** "create a requirements.md file as well as a prompts.md file to hold our prompts"
+- **What it produced:** `requirements.md`, holding the full project spec; this file, moved from `docs/ai-log.md` so there's one place for prompts; README links updated
 - **What we kept, changed, or rejected:**
 - **How we checked it:**

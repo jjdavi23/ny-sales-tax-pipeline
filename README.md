@@ -23,7 +23,7 @@ Details on each source — reliability, structure, and how often it changes — 
 
 ## Requirements checklist
 
-What the finished project has to do:
+What the finished project has to do. The full spec — including the learning objectives, each stage's deliverable, and the options for a shorter or longer timeline — is in [`requirements.md`](requirements.md).
 
 - [ ] A web front end where you can look up the sales tax rate for a food or beverage product in any New York jurisdiction
   - Bonus: no front end at all — query the API/MCP directly through Claude
@@ -72,10 +72,11 @@ Data accuracy is checked against the source documents, so record which edition o
 ```
 .
 ├── README.md          this file
+├── requirements.md    the full project spec
+├── prompts.md         every AI prompt we used, and what we did with the result
 ├── .env.example       template for local settings — copy it to .env
 ├── docs/
-│   ├── source.md      Stage 1: source evaluation
-│   └── ai-log.md      every AI prompt we used, and what we did with the result
+│   └── source.md      Stage 1: source evaluation
 ├── data/
 │   ├── raw/           the original PDF and HTML, exactly as downloaded
 │   └── processed/     the JSON our transform step produces
@@ -109,4 +110,4 @@ Setup steps for each stage will be added as they are built.
 - **Pull before you start working:** `git pull`
 - **Commit small, with clear messages**, and push often so nobody works from a stale copy
 - **Never commit `.env`, passwords, or API keys.** This repository is public. `.gitignore` excludes `.env`, but check `git status` before every commit anyway
-- **Log every AI prompt in [`docs/ai-log.md`](docs/ai-log.md).** We're responsible for understanding everything the AI helped with, so each entry records what we asked, what we used, and what we checked
+- **Log every AI prompt in [`prompts.md`](prompts.md).** We're responsible for understanding everything the AI helped with, so each entry records what we asked, what we used, and what we checked
