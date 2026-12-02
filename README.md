@@ -33,7 +33,39 @@ What the finished project has to do:
 - [ ] An API or MCP tool can query tax rates and exemptions
   - Bonus: a rate lookup takes under 500 ms
 
-Grading: data accuracy (25%), schema design (20%), technical implementation (25%), documentation (15%), and a 5-minute live demo and presentation (15%).
+## Minimum technical requirements
+
+The project is stack-agnostic — we choose our own tools — but every team has to meet these:
+
+| Area | Requirement |
+|---|---|
+| Extraction | Any method (by hand, a script, or a library), as long as we document the source and handle at least one PDF or one HTML page |
+| Data format | Valid, well-formed JSON with a documented schema |
+| Storage | Any database, SQL or NoSQL — e.g. SQLite, PostgreSQL, MongoDB, Firebase |
+| Serving | Anything that returns the data programmatically — a REST endpoint, GraphQL, or an MCP tool |
+| Rendering | A simple, working way to view the data — a webpage, a formatted table, or a chat-style query |
+
+## Timeline
+
+Three weeks by default:
+
+| Week | Focus | Milestone | Stages |
+|---|---|---|---|
+| 1 | Source + Extract | Sources chosen and approved; raw dataset extracted | 1–2 |
+| 2 | Transform + Store | JSON schema finalized; data loaded into the database | 3–4 |
+| 3 | Serve + Present | API/MCP endpoint live; final demo and 5-minute presentation | 5 |
+
+## Grading rubric
+
+| Criterion | What's evaluated | Weight |
+|---|---|---|
+| Data accuracy | The extracted data matches the source — it will be spot-checked against the original | 25% |
+| Schema design | The JSON structure is logical and consistent, and handles edge cases such as **tiered rates** | 20% |
+| Technical implementation | The database loads correctly, and the API/endpoint returns valid data | 25% |
+| Documentation | Someone new can follow the source, schema, and setup | 15% |
+| Presentation | We can explain the whole pipeline and demo it live in 5 minutes | 15% |
+
+Data accuracy is checked against the source documents, so record which edition of each one we used in [`docs/source.md`](docs/source.md).
 
 ## Repository layout
 

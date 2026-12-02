@@ -23,3 +23,11 @@ Commits that AI helped write also carry a `Co-Authored-By: Claude` line, so `git
 - **What it produced:** this repository — the README, the folder layout for the five pipeline stages, a source-evaluation template, this log, `.gitignore`, and `.env.example`
 - **What we kept, changed, or rejected:**
 - **How we checked it:**
+
+### 2026-12-02 — Add the full spec to the README
+- **Who:** Joseph
+- **Tool:** Claude Code
+- **Prompt:** "confirm that you can read all 3 pages of the spec", then "yes add those to the readme" (adding the timeline, minimum technical requirements, and rubric)
+- **What it produced:** the Minimum technical requirements, Timeline, and Grading rubric sections of the README
+- **What we kept, changed, or rejected:**
+- **How we checked it:**
