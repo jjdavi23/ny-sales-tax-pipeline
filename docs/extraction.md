@@ -20,14 +20,14 @@ extract/run_all.sh
 
 ## Problems we hit and how we handled them
 
-- **`wc -l` overcounting CSV rows (Pub 718):** some jurisdiction cells contain a real newline (the PDF prints a city name on a second line inside one table cell), which our CSV preserves as a quoted multi-line field. `wc -l` counts those embedded newlines as extra lines, so it isn't a valid row-counter for this file — we used `pandas.read_csv(...).shape[0]` instead. Full writeup below under Step 6.1.
-- **Merged "except" cells losing the city's name (Pub 718):** pdfplumber merges multi-line jurisdiction cells (e.g. a county plus several exception cities) into a single cell attached to the first row, leaving the follow-on rows with a blank jurisdiction but their own real rate/code. This is a structural quirk of the source PDF, not a bug — we left it as-is per the "raw, no interpretation" rule, and documented every instance we found during spot-checking (Step 6.3) rather than trying to algorithmically reattach the city names.
+- **`wc -l` overcounting CSV rows (Pub 718):** some jurisdiction cells contained a real newline (the PDF prints a city name on a second line inside one table cell), which our CSV preserved as a quoted multi-line field. `wc -l` counted those embedded newlines as extra lines, so it wasn't a valid row-counter for this file — we used `pandas.read_csv(...).shape[0]` instead while this was still the case. Full writeup below under Step 6.1. This stopped being an issue once Step 10 split each line into its own row (see below) — `wc -l` now agrees with the real row count.
+- **Merged "except" cells losing the city's name (Pub 718):** pdfplumber merges multi-line jurisdiction cells (e.g. a county plus several exception cities) into a single cell attached to the first row, leaving the follow-on rows with a blank jurisdiction but their own real rate/code. We initially left this as-is per the "raw, no interpretation" rule and just documented every instance found during spot-checking (Step 6.3). Step 10 revisited that call and fixed it: `extract/extract_pub718.py` now walks each column top to bottom and hands each extra line of a merged cell to the next blank-named row in that column, so every row gets a real name.
 - **Wrong assumption about the beverages page's HTML structure:** we initially assumed the "Taxable/Nontaxable beverages include:" lead-in text was a `<p>` right before each `<ul>`. The page actually lays the lists out in an HTML `<table>`, with the lead-in in a `<strong>` tag in the previous table row. Caught by testing the script's output before considering Step 7.1 done, and fixed by looking up the enclosing `<table>` instead of a sibling `<p>`.
 - **Boilerplate disclaimer misattributed to a rule section:** every NY tax bulletin ends with a standard "Note: A Tax Bulletin is an informational document…" disclaimer paragraph. It has no heading of its own, so our sibling-based section-boundary logic initially attached it to "Purchases for resale" as if it were a fourth rule. Fixed by explicitly filtering out that exact boilerplate text.
 
 ## Publication 718 — `data/extracted/pub718_rates.csv`
 
-**Result: all checks passed.** No fixes to `extract/extract_pub718.py` were needed.
+**Result: all checks passed.** The verification below (Steps 6.1–6.4) was run against the first version of `extract/extract_pub718.py`, which left merged-cell rows blank-named by design. Step 10 later changed that design — see "Step 10: filling in the blank names" at the end of this section for the current, correct behavior.
 
 ### Shell checks (Step 6.1)
 
@@ -51,9 +51,21 @@ extract/run_all.sh
 - A blank-jurisdiction row with rate `8⅜` / code `6861` initially looked suspicious, but tracing it back to the PDF confirmed it's New Rochelle's own entry — its name was merged into the "*Westchester – except..." cell along with Mount Vernon, White Plains, and Yonkers, while each city's own rate/code appears on its own row.
 - "Manhattan – see New York City" and "New York (Manhattan) – see New York City" looked like a possible duplicate, but are two legitimate, separate rows: NYC boroughs are cross-referenced once under their common name (Manhattan, Brooklyn, Staten Island) and once under their official county name (New York, Kings, Richmond) — confirmed all 8 expected cross-reference rows are present and distinct.
 
-### Takeaway
+### Takeaway (as of Step 6)
 
-The "except" / merged-cell pattern (a county or group cell spans multiple printed lines, with only the first line's row carrying the group's own rate/code, and each subsequent city's rate/code on its own row with a blank jurisdiction) shows up repeatedly: Ogdensburg, Rome/Utica, Olean/Salamanca, and the four Westchester cities. It's a real structural quirk of the PDF table, not an extraction bug — and per the Stage 2 rule ("raw means exactly as printed, no interpretation"), we deliberately leave it unresolved here. Associating each blank-jurisdiction row with its city name is an interpretation step that belongs in Stage 3 (Transform), not Stage 2.
+The "except" / merged-cell pattern (a county or group cell spans multiple printed lines, with only the first line's row carrying the group's own rate/code, and each subsequent city's rate/code on its own row with a blank jurisdiction) shows up repeatedly: Ogdensburg, Rome/Utica, Olean/Salamanca, and the four Westchester cities. At the time, we treated this as a real structural quirk of the PDF table, not an extraction bug, and deliberately left it unresolved per the Stage 2 rule ("raw means exactly as printed, no interpretation") — see Step 10 below for why we changed our minds.
+
+### Step 10: filling in the blank names
+
+On review, a blank `jurisdiction` with a real rate/code wasn't actually more "raw" than resolving it — the name for each row is printed on the page, just physically on a different line of the same table cell, so reattaching it isn't an interpretation of the *rate*, it's finishing the parse of the *cell*. `extract/extract_pub718.py` was updated to:
+
+- Walk each of the three column groups top to bottom, splitting any jurisdiction cell with embedded newlines into its individual lines.
+- Hand the first line to the row the cell is attached to, and queue the rest, in order, for the next rows in that column that have no jurisdiction of their own.
+- Strip each line's own leading `*` into `footnote_marker` individually (needed because, e.g., every line of the Westchester cell — Westchester, Mount Vernon, New Rochelle, White Plains, Yonkers — has its own `*`).
+- Raise an error instead of writing a blank name, if a blank-named row is ever found with no queued line left to give it (guards against a future PDF edition changing the table layout in a way the script doesn't expect).
+- Write rows in reading order (column 1 top to bottom, then column 2, then column 3) instead of interleaved by physical table row, so rows that used to be split across the file (like Westchester's cities) now read as a contiguous block.
+
+**Result after the fix:** 85 rows, **0** blank jurisdictions (down from 18), `wc -l` now agrees exactly with the row count (86 = 85 rows + 1 header, since no field contains an embedded newline anymore), and the two rows called out as examples both match exactly: `Ogdensburg (city),8,4012,` and `Yonkers (city),8⅞,6511,*`. Verified by deleting `data/extracted/` and rerunning `extract/run_all.sh` from scratch.
 
 ## Beverages bulletin — `data/extracted/beverages.csv`
 

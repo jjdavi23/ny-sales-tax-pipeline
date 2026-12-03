@@ -1,104 +1,86 @@
 jurisdiction,rate,reporting_code,footnote_marker
 New York State only,4,0021,
-Herkimer,8¼,2121,
-"St. Lawrence – except
-Ogdensburg (city)",8,4091,
 Albany,8,0181,
-Jefferson,8,2221,
-,8,4012,
 Allegany,8½,0221,
-Kings (Brooklyn) – see New York City,,,*
-"Saratoga – except
-Saratoga Springs (city)",7,4111,
 Bronx – see New York City,,,*
-Lewis,8,2321,
-,7,4131,
 Brooklyn – see New York City,,,*
-Livingston,8,2411,
-Schenectady,8,4241,
 Broome,8,0321,
-"Madison – except
-Oneida (city)",8,2511,
-Schoharie,8,4321,
-"Cattaraugus – except
-Olean (city)
-Salamanca (city)",8,0481,
-,8,2541,
-Schuyler,8,4411,
-,8,0441,
-Manhattan – see New York City,,,*
-Seneca,8,4511,
-,8,0431,
-Monroe,8,2611,
-Staten Island – see New York City,,,*
-"Cayuga – except
-Auburn (city)",8,0511,
-Montgomery,8,2781,
-Steuben,8,4691,
-,8,0561,
-Nassau,8⅝,2811,*
-Suffolk,8¾,4711,*
+Cattaraugus – except,8,0481,
+Olean (city),8,0441,
+Salamanca (city),8,0431,
+Cayuga – except,8,0511,
+Auburn (city),8,0561,
 Chautauqua,8,0651,
-New York (Manhattan) – see New York City,,,*
-Sullivan,8,4821,
 Chemung,8,0711,
-New York City,8⅞,8081,*
-Tioga,8,4921,
-"Chenango – except
-Norwich (city)",8,0861,
-Niagara,8,2911,
-"Tompkins – except
-Ithaca (city)",8,5081,
-,8,0831,
-"Oneida – except
-Rome (city)
-Utica (city)",8¾,3010,
-,8,5021,
+Chenango – except,8,0861,
+Norwich (city),8,0831,
 Clinton,8,0921,
-,8¾,3015,
-Ulster,8,5111,
 Columbia,8,1021,
-,8¾,3018,
-"Warren – except
-Glens Falls (city)",7,5281,
 Cortland,8,1131,
-Onondaga,8,3121,
-,7,5211,
 Delaware,8,1221,
-Ontario,7½,3211,
-Washington,7,5311,
 Dutchess,8⅛,1311,*
-Orange,8⅛,3321,*
-Wayne,8,5421,
 Erie,8¾,1451,
-Orleans,8,3481,
-"Westchester – except
-*Mount Vernon (city)
-*New Rochelle (city)
-*White Plains (city)
-*Yonkers (city)",8⅜,5581,*
 Essex,8,1521,
-"Oswego – except
-Oswego (city)",8,3501,
-,8⅜,5521,
 Franklin,8,1621,
-,8,3561,
-,8⅜,6861,
-"Fulton – except
-Gloversville (city)
-Johnstown (city)",8,1791,
-Otsego,8,3621,
-,8⅜,6513,
-,8,1741,
-Putnam,8⅜,3731,*
-,8⅞,6511,
-,8,1751,
-Queens – see New York City,,,*
-Wyoming,8,5621,
+Fulton – except,8,1791,
+Gloversville (city),8,1741,
+Johnstown (city),8,1751,
 Genesee,8,1811,
-Rensselaer,8,3881,
-Yates,8,5721,
 Greene,8,1911,
-Richmond (Staten Island) – see New York City,,,*
 Hamilton,8,2011,
+Herkimer,8¼,2121,
+Jefferson,8,2221,
+Kings (Brooklyn) – see New York City,,,*
+Lewis,8,2321,
+Livingston,8,2411,
+Madison – except,8,2511,
+Oneida (city),8,2541,
+Manhattan – see New York City,,,*
+Monroe,8,2611,
+Montgomery,8,2781,
+Nassau,8⅝,2811,*
+New York (Manhattan) – see New York City,,,*
+New York City,8⅞,8081,*
+Niagara,8,2911,
+Oneida – except,8¾,3010,
+Rome (city),8¾,3015,
+Utica (city),8¾,3018,
+Onondaga,8,3121,
+Ontario,7½,3211,
+Orange,8⅛,3321,*
+Orleans,8,3481,
+Oswego – except,8,3501,
+Oswego (city),8,3561,
+Otsego,8,3621,
+Putnam,8⅜,3731,*
+Queens – see New York City,,,*
+Rensselaer,8,3881,
+Richmond (Staten Island) – see New York City,,,*
 Rockland,8⅜,3921,*
+St. Lawrence – except,8,4091,
+Ogdensburg (city),8,4012,
+Saratoga – except,7,4111,
+Saratoga Springs (city),7,4131,
+Schenectady,8,4241,
+Schoharie,8,4321,
+Schuyler,8,4411,
+Seneca,8,4511,
+Staten Island – see New York City,,,*
+Steuben,8,4691,
+Suffolk,8¾,4711,*
+Sullivan,8,4821,
+Tioga,8,4921,
+Tompkins – except,8,5081,
+Ithaca (city),8,5021,
+Ulster,8,5111,
+Warren – except,7,5281,
+Glens Falls (city),7,5211,
+Washington,7,5311,
+Wayne,8,5421,
+Westchester – except,8⅜,5581,*
+Mount Vernon (city),8⅜,5521,*
+New Rochelle (city),8⅜,6861,*
+White Plains (city),8⅜,6513,*
+Yonkers (city),8⅞,6511,*
+Wyoming,8,5621,
+Yates,8,5721,

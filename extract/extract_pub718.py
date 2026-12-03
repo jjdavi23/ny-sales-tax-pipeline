@@ -29,22 +29,63 @@ def split_footnote_marker(jurisdiction: str | None) -> tuple[str, str]:
     return jurisdiction, ""
 
 
+def resolve_names(data_rows: list[list[str | None]], group_start: int) -> dict[int, str | None]:
+    """Assign a name to every non-blank cell in one column group.
+
+    pdfplumber merges a multi-line jurisdiction cell (e.g. a county "except"
+    line plus several exception cities) into a single cell attached to the
+    first of several physical rows, leaving the rest of those rows with a
+    blank jurisdiction but their own real rate/code. Walking the column
+    top to bottom and handing out each extra line, in order, to the next
+    blank-named row undoes that merge.
+    """
+    names = {}
+    pending_lines: list[str] = []
+    for row_index, row in enumerate(data_rows):
+        jurisdiction, rate, code = row[group_start:group_start + 3]
+        if jurisdiction is None and rate is None and code is None:
+            continue
+        if jurisdiction is not None:
+            lines = jurisdiction.split("\n")
+            names[row_index] = lines[0]
+            pending_lines.extend(lines[1:])
+        elif pending_lines:
+            names[row_index] = pending_lines.pop(0)
+        else:
+            names[row_index] = None
+    return names
+
+
 def extract_rows(table: list[list[str | None]]) -> list[dict[str, str]]:
     # The table is printed as three repeated (jurisdiction, rate, code)
     # column-groups side by side, so each physical row holds up to three
     # separate records. Row 0 is the repeated header, so we skip it.
+    data_rows = table[1:]
+    group_starts = (0, 3, 6)
+
+    # Reading order: all of column 1 top to bottom, then column 2, then
+    # column 3 — not interleaved row by row the way the PDF prints them.
     records = []
-    for row in table[1:]:
-        for group_start in (0, 3, 6):
+    for group_start in group_starts:
+        names = resolve_names(data_rows, group_start)
+        for row_index, row in enumerate(data_rows):
             jurisdiction, rate, code = row[group_start:group_start + 3]
             # A group with nothing in any of its three cells is just blank
             # table padding (short columns), not a data row.
             if jurisdiction is None and rate is None and code is None:
                 continue
-            jurisdiction, footnote_marker = split_footnote_marker(jurisdiction)
+            name = names[row_index]
+            if name is None:
+                raise ValueError(
+                    f"No jurisdiction name for rate={rate!r}, reporting_code={code!r} "
+                    f"(table row {row_index}, column starting at {group_start}). "
+                    "A blank-named row showed up with no preceding multi-line cell "
+                    "to supply its name — the PDF's table layout may have changed."
+                )
+            name, footnote_marker = split_footnote_marker(name)
             records.append(
                 {
-                    "jurisdiction": jurisdiction,
+                    "jurisdiction": name,
                     "rate": (rate or "").strip(),
                     "reporting_code": (code or "").strip(),
                     "footnote_marker": footnote_marker,

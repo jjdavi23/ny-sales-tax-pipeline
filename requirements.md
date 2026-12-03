@@ -134,8 +134,26 @@ happens in Stage 3.
   9.3 [x] - Add a "Rerun the extraction" section to the README
   9.4 [x] - Check: delete `data/extracted/`, run `run_all.sh`, and confirm the output is identical
 
-- [ ] **Step 10 — Package the milestone**
-  - Tick Stages 1–2 in the README checklist
+- [x] **Step 10 — Fix the Pub 718 city rows**
+  10.1 [x] - In `extract/extract_pub718.py`, give each line of a multi-line jurisdiction cell its own row (the next blank-named row in the same column), and split each line's leading `*` into `footnote_marker`
+  10.2 [x] - Write the rows in reading order: column 1 top to bottom, then column 2, then column 3
+  10.3 [x] - Make the script stop with an error if any row ends up with no name
+  10.4 [x] - Check: rerun `run_all.sh` → 85 rows, 0 blank names, `wc -l` = 86, and the rows read `Ogdensburg (city),8,4012,` and `Yonkers (city),8⅞,6511,*`
+
+- [ ] **Step 11 — Clean up the beverages text**
+  11.1 [ ] - Collapse whitespace instead of joining tags with spaces (fixes `Yoo-hoo ®` and `Form ST-120 ,`)
+  11.2 [ ] - Add the Introduction paragraphs as rule rows (the "most beverages are taxable" default and the definition of a beverage)
+  11.3 [ ] - Check: rerun `run_all.sh`, and confirm those rows match the page exactly
+
+- [ ] **Step 12 — Correct the docs**
+  12.1 [ ] - `docs/extraction.md`: explain that the script lost the city names, how we caught it (comparing against word positions), how step 10 fixed it, and redo the Pub 718 check results
+  12.2 [ ] - `docs/source.md`: "except" cities have their own reporting code, and only Yonkers has a different rate; remove "legally required"
+  12.3 [ ] - README: say Python 3.11+ is required
+  12.4 [ ] - Team: each of us compares 10 random rows of each CSV to the source by hand
+
+- [ ] **Step 13 — Package the milestone**
+  13.1 [ ] - Tick Stages 1–2 in the README checklist (and Step 4's box above)
+  13.2 [ ] - Decide which CSV(s) to submit, and turn them in
 
 
 ## Grading rubric
