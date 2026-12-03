@@ -105,6 +105,21 @@ cp .env.example .env     # then fill in your own values; .env is never committed
 
 Setup steps for each stage will be added as they are built.
 
+## Rerun the extraction
+
+```bash
+python3 -m venv .venv                       # once, if .venv doesn't exist yet
+.venv/bin/pip install -r requirements.txt
+extract/run_all.sh
+```
+
+This downloads nothing new — `extract/run_all.sh` reruns the two Stage 2 scripts (`extract/extract_pub718.py` and `extract/extract_beverages.py`) against the files already in `data/raw/`, and uses `set -e` so it stops at the first error instead of producing a partial result. It regenerates:
+
+- `data/extracted/pub718_rates.csv`
+- `data/extracted/beverages.csv`
+
+To fetch a fresh copy of the source files instead (e.g. if NYS publishes a new edition), run `.venv/bin/python extract/download.py` first, then update `data/raw/MANIFEST.md` with the new checksums before rerunning the extraction. See [`docs/extraction.md`](docs/extraction.md) for the full method, tools, and the problems we ran into along the way.
+
 ## Working together
 
 - **Pull before you start working:** `git pull`

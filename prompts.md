@@ -6,3 +6,29 @@
 [x]5  Read requirements.md and execute step 2.2 and mark complete when done
 [x]6. Read requirements.md and execute step 2.3 and mark complete when done
 [x]7  Read requirements.md and execute step 2.4 and mark complete when done
+[x]8. Read requirements.md and execute step 3.1 and mark complete when done
+[x]9  Read requirements.md and execute step 3.2 and mark complete when done
+[x]10. Read requirements.md and execute step 3.3 and mark complete when done
+[x]11.  Read requirements.md and execute step 4.1 and mark complete when done
+[x]12  Read requirements.md and execute step 4.2 and mark complete when done
+[x]13. Read requirements.md and execute step 4.3 and mark complete when done
+[x]14. Read requirements.md and execute step 5.1 and mark complete when done
+[x]15. Read requirements.md and execute step 5.2 and mark complete when done
+[x]16. Read requirements.md and execute step 5.3 and mark complete when done
+[x]17. Read requirements.md and execute step 5.4 and mark complete when done
+[x]18. Read requirements.md and execute step 6.1 and mark complete when done
+[x]19. Read requirements.md and execute step 6.2 and mark complete when done
+[x]20. Read requirements.md and execute step 6.3 and mark complete when done
+[x]21. Read requirements.md and execute step 6.4 and mark complete when done
+[x]22. Read requirements.md and execute step 7.1 and mark complete when done
+[x]23. Read requirements.md and execute step 7.2 and mark complete when done
+[x]24. Read requirements.md and execute step 7.3 and mark complete when done
+[x]25. Read requirements.md and execute step 8.1 and mark complete when done
+[x]26. Read requirements.md and execute step 8.2 and mark complete when done
+[x]27. Read requirements.md and execute step 8.3 and mark complete when done
+[x]28. Read requirements.md and execute step 9.1 and mark complete when done
+[x]29. Read requirements.md and execute step 9.2 and mark complete when done
+[x]30. Read requirements.md and execute step 9.3 and mark complete when done
+[x]31. Read requirements.md and execute step 9.4 and mark complete when done
+
+

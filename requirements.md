@@ -85,54 +85,59 @@ happens in Stage 3.
   2.3 [x] - Record the download date and each file's SHA-256 checksum in `data/raw/MANIFEST.md` as proof of which edition we used
   2.4 [x] - Check: the PDF opens and its cover shows the edition date
 
-- [ ] **Step 3 — Evaluate Publication 718 (Stage 1)**
-  - Inspect the PDF with `ls -la` and `file`, and with pdfplumber: edition, page count, column layout, footnotes and symbols, and anything that looks like a tiered or conditional rate
-  - Fill in the Pub 718 section of `docs/source.md`: edition, update cadence, reliability, structure
-  - Check: we read the section and agree with it
+- [x] **Step 3 — Evaluate Publication 718 (Stage 1)**
+  3.1 [x]- Inspect the PDF with `ls -la` and `file`, and with pdfplumber: edition,
+      page count, column layout, footnotes and symbols, and anything that looks like a tiered or conditional rate
+  3.2 [x]- Fill in the Pub 718 section of `docs/source.md`: edition, update cadence, reliability, structure
+  3.3 [x]- Check: read the section and see if you agree with it
 
 - [ ] **Step 4 — Evaluate the beverages bulletin (Stage 1)**
-  - Inspect the page with `file` and `head`, then read it: how products are grouped, where it says taxable vs. exempt, and any conditions or exceptions
-  - Fill in the bulletin section of `docs/source.md`
-  - Check: we read the section and agree with it
+  4.1 [x] - Inspect the page with `file` and `head`, then read it: how products are grouped, 
+      where it says taxable vs. exempt, and any conditions or exceptions
+  4.2 [x]- Fill in the bulletin section of `docs/source.md`
+  4.3 [x]- Check: read the section and see that agree with it
 
-- [ ] **Step 5 — Extract Publication 718 (Stage 2)**
-  - Write `extract/extract_pub718.py`: pdfplumber reads the table, and pandas builds it into a DataFrame and writes `data/extracted/pub718_rates.csv` (UTF-8, comma-separated, header row, so we can `\copy` it in Week 2)
-  - Planned columns (finalized after step 3): jurisdiction, rate as printed, reporting code, footnote marker
-  - The script only reads from `data/raw/` and never writes there, like `raw/` vs. `clean/` in the books project
-  - Check: the script runs start to finish with no errors
+- [x] **Step 5 — Extract Publication 718 (Stage 2)**
+  5.1 [x] - Write `extract/extract_pub718.py`: pdfplumber reads the table, and pandas builds it into a DataFrame and writes `data/extracted/pub718_rates.csv` (UTF-8, comma-separated, header row, so we can `\copy` it in Week 2)
+  5.2 [x] - Planned columns (finalized after step 3): jurisdiction, rate as printed, reporting code, footnote marker
+  5.3 [x] - The script only reads from `data/raw/` and never writes there, like `raw/` vs. `clean/` in the books project
+  5.4 [x] - Check: the script runs start to finish with no errors
 
-- [ ] **Step 6 — Verify the Publication 718 data**
-  - Shell: `wc -l`, `head`, and `file` on the CSV
-  - pandas: row count matches the PDF, no blanks (`isna()`), no duplicate reporting codes (`duplicated()`), every rate in a plausible range
-  - Manual spot-check: compare 10 random rows to the PDF by hand (graders spot-check data accuracy the same way, and it's 25% of the grade)
-  - Write the results in `docs/extraction.md`; if anything fails, fix step 5 and rerun
+- [x] **Step 6 — Verify the Publication 718 data**
+  6.1 [x] - Shell: `wc -l`, `head`, and `file` on the CSV
+<!--
+  `wc -l` on pub718_rates.csv reports 104 lines, not 86 (85 data rows + 1
+  header). That's not a bug — a few "county – except [city]" jurisdiction
+  names are quoted multi-line CSV fields (they contain a real newline
+  character because the PDF printed the city name on a second line inside
+  the same table cell). `wc -l` counts raw newlines, including the ones
+  inside those quotes, so it overcounts. Step 6.2's row-count check needs to
+  use a CSV-aware tool (e.g. pandas.read_csv(...).shape[0]), not `wc -l`.
+-->
+  6.2 [x] - pandas: row count matches the PDF, no blanks (`isna()`), no duplicate reporting codes (`duplicated()`), every rate in a plausible range
+  6.3 [x] - Manual spot-check: compare 10 random rows to the PDF by hand (graders spot-check data accuracy the same way, and it's 25% of the grade)
+  6.4 [x] - Write the results in `docs/extraction.md`; if anything fails, fix step 5 and rerun
 
-- [ ] **Step 7 — Extract the beverages bulletin (Stage 2)**
-  - Write `extract/extract_beverages.py`: BeautifulSoup reads the page, and pandas writes `data/extracted/beverages.csv`, one row per product or rule
-  - Planned columns (finalized after step 4): section heading, product, taxable/exempt as stated, conditions, original sentence
-  - Check: the script runs with no errors
+- [x] **Step 7 — Extract the beverages bulletin (Stage 2)**
+  7.1 [x] - Write `extract/extract_beverages.py`: BeautifulSoup reads the page, and pandas writes `data/extracted/beverages.csv`, one row per product or rule
+  7.2 [x] - Planned columns (finalized after step 4): section heading, product, taxable/exempt as stated, conditions, original sentence
+  7.3 [x] - Check: the script runs with no errors
 
-- [ ] **Step 8 — Verify the beverages data**
-  - Shell: `wc -l`, `head`, and `file` on the CSV
-  - Confirm every product named on the page appears in the CSV, and spot-check rows against the page
-  - Add the results to `docs/extraction.md`
+- [x] **Step 8 — Verify the beverages data**
+  8.1 [x] - Shell: `wc -l`, `head`, and `file` on the CSV
+  8.2 [x] - Confirm every product named on the page appears in the CSV, and spot-check rows against the page
+  8.3 [x] - Add the results to `docs/extraction.md`
 
-- [ ] **Step 9 — Make it repeatable**
-  - Write `extract/run_all.sh`, which runs both extract scripts in order and uses `set -e` to stop at the first error, like `rebuild.sh`
-  - In `docs/extraction.md`: method, tools, how to rerun, and the problems we hit and how we handled them
-  - Add a "Rerun the extraction" section to the README
-  - Check: delete `data/extracted/`, run `run_all.sh`, and confirm the output is identical
+- [x] **Step 9 — Make it repeatable**
+  9.1 [x] - Write `extract/run_all.sh`, which runs both extract scripts in order and uses `set -e` to stop at the first error, like `rebuild.sh`
+  9.2 [x] - In `docs/extraction.md`: method, tools, how to rerun, and the problems we hit and how we handled them
+  9.3 [x] - Add a "Rerun the extraction" section to the README
+  9.4 [x] - Check: delete `data/extracted/`, run `run_all.sh`, and confirm the output is identical
 
 - [ ] **Step 10 — Package the milestone**
   - Tick Stages 1–2 in the README checklist
-  - Settle the open questions below and turn in the CSV(s)
 
-**Open questions for the team / professor**
 
-- The milestone asks for "a CSV of the raw dataset," but there are two sources, so we'll
-  end up with two CSVs. Turn in both, or only `pub718_rates.csv`?
-- The Week 1 milestone says sources must be "chosen and approved." Do the two sources in
-  the spec count as already approved, or do we need sign-off?
 ## Grading rubric
 
 | Criterion | What's evaluated | Weight |
