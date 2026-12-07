@@ -139,6 +139,7 @@ happens in Stage 3.
   10.2 [x] - Write the rows in reading order: column 1 top to bottom, then column 2, then column 3
   10.3 [x] - Make the script stop with an error if any row ends up with no name
   10.4 [x] - Check: rerun `run_all.sh` → 85 rows, 0 blank names, `wc -l` = 86, and the rows read `Ogdensburg (city),8,4012,` and `Yonkers (city),8⅞,6511,*`
+  10.5 [x] - Harden the safety check: also stop if a name is an empty string, or if a merged cell has city lines left over with no row to give them to
 
 - [ ] **Step 11 — Clean up the beverages text**
   11.1 [ ] - Collapse whitespace instead of joining tags with spaces (fixes `Yoo-hoo ®` and `Form ST-120 ,`)

@@ -53,6 +53,12 @@ def resolve_names(data_rows: list[list[str | None]], group_start: int) -> dict[i
             names[row_index] = pending_lines.pop(0)
         else:
             names[row_index] = None
+    if pending_lines:
+        raise ValueError(
+            f"{len(pending_lines)} extra jurisdiction line(s) {pending_lines!r} in the "
+            f"column starting at {group_start} had no blank-named row to take them — "
+            "the PDF's table layout may have changed."
+        )
     return names
 
 
@@ -75,7 +81,7 @@ def extract_rows(table: list[list[str | None]]) -> list[dict[str, str]]:
             if jurisdiction is None and rate is None and code is None:
                 continue
             name = names[row_index]
-            if name is None:
+            if name is None or not name.strip():
                 raise ValueError(
                     f"No jurisdiction name for rate={rate!r}, reporting_code={code!r} "
                     f"(table row {row_index}, column starting at {group_start}). "
