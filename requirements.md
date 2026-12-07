@@ -144,7 +144,7 @@ happens in Stage 3.
 - [ ] **Step 11 — Clean up the beverages text**
   11.1 [x] - Collapse whitespace instead of joining tags with spaces (fixes `Yoo-hoo ®` and `Form ST-120 ,`)
   11.2 [x] - Add the Introduction paragraphs as rule rows (the "most beverages are taxable" default and the definition of a beverage)
-  11.3 [ ] - Check: rerun `run_all.sh`, and confirm those rows match the page exactly
+  11.3 [x] - Check: rerun `run_all.sh`, and confirm those rows match the page exactly
 
 - [ ] **Step 12 — Correct the docs**
   12.1 [ ] - `docs/extraction.md`: explain that the script lost the city names, how we caught it (comparing against word positions), how step 10 fixed it, and redo the Pub 718 check results
