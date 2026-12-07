@@ -147,7 +147,7 @@ happens in Stage 3.
   11.3 [x] - Check: rerun `run_all.sh`, and confirm those rows match the page exactly
 
 - [ ] **Step 12 — Correct the docs**
-  12.1 [ ] - `docs/extraction.md`: explain that the script lost the city names, how we caught it (comparing against word positions), how step 10 fixed it, and redo the Pub 718 check results
+  12.1 [x] - `docs/extraction.md`: explain that the script lost the city names, how we caught it (comparing against word positions), how step 10 fixed it, and redo the Pub 718 check results
   12.2 [ ] - `docs/source.md`: "except" cities have their own reporting code, and only Yonkers has a different rate; remove "legally required"
   12.3 [ ] - README: say Python 3.11+ is required
   12.4 [ ] - Team: each of us compares 10 random rows of each CSV to the source by hand
