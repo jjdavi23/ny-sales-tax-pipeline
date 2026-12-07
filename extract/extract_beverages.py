@@ -23,7 +23,10 @@ COLUMNS = ["section_heading", "product", "taxable_or_exempt", "conditions", "ori
 
 # These h2 sections describe buyer/transaction rules (e.g. resale
 # certificates), not product taxability, and get one row per paragraph.
-RULE_SECTIONS = {"Bottle deposits", "Exempt purchasers", "Purchases for resale"}
+# Introduction is included for its lead-in paragraphs (the "most beverages
+# are taxable" default and the definition of a beverage) — its two product
+# bullet lists are still pulled separately by extract_product_rows.
+RULE_SECTIONS = {"Introduction", "Bottle deposits", "Exempt purchasers", "Purchases for resale"}
 
 # These h2 sections are cross-references or bibliography, not tax rules.
 SKIPPED_SECTIONS = {"Coupons and food stamps", "References and other useful information"}
