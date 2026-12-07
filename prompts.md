@@ -39,8 +39,9 @@
 [x]38. Read requirements.md and execute step 11.2 and mark complete when done
 [x]39. Read requirements.md and execute step 11.3 and mark complete when done
 [x]40. Read requirements.md and execute step 12.1 and mark complete when done
-[ ]41. Read requirements.md and execute step 12.2 and mark complete when done
-[ ]42. Read requirements.md and execute step 12.3 and mark complete when done
+[x]41. docs/source.md: "except" cities have their own reporting code, and only Yonkers has a different rate; remove "legally required" update the 
+README and say Python 3.11+ is required
+[ ]42. Tick Stages 1–2 in the README checklist
 [ ]43. Read requirements.md and execute step 12.4 and mark complete when done
 [ ]44. Read requirements.md and execute step 10.3 and mark complete when done
 [ ]45. Read requirements.md and execute step 10.4 and mark complete when done

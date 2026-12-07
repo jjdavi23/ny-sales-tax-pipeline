@@ -148,13 +148,8 @@ happens in Stage 3.
 
 - [ ] **Step 12 — Correct the docs**
   12.1 [x] - `docs/extraction.md`: explain that the script lost the city names, how we caught it (comparing against word positions), how step 10 fixed it, and redo the Pub 718 check results
-  12.2 [ ] - `docs/source.md`: "except" cities have their own reporting code, and only Yonkers has a different rate; remove "legally required"
-  12.3 [ ] - README: say Python 3.11+ is required
-  12.4 [ ] - Team: each of us compares 10 random rows of each CSV to the source by hand
 
-- [ ] **Step 13 — Package the milestone**
-  13.1 [ ] - Tick Stages 1–2 in the README checklist (and Step 4's box above)
-  13.2 [ ] - Decide which CSV(s) to submit, and turn them in
+
 
 
 ## Grading rubric

@@ -97,6 +97,8 @@ To be decided as a team, and recorded here once chosen:
 
 ## Getting started
 
+Requires Python 3.11+.
+
 ```bash
 git clone https://github.com/jjdavi23/ny-sales-tax-pipeline.git
 cd ny-sales-tax-pipeline
