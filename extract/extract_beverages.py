@@ -11,6 +11,7 @@ alcohol/juice thresholds happens here. That happens in Stage 3 (Transform).
 """
 
 import pathlib
+import re
 
 import pandas as pd
 from bs4 import BeautifulSoup
@@ -26,6 +27,14 @@ RULE_SECTIONS = {"Bottle deposits", "Exempt purchasers", "Purchases for resale"}
 
 # These h2 sections are cross-references or bibliography, not tax rules.
 SKIPPED_SECTIONS = {"Coupons and food stamps", "References and other useful information"}
+
+
+def get_text(tag) -> str:
+    """Get a tag's text, collapsing whitespace instead of inserting a space
+    between adjacent tags (e.g. "<em>Yoo-hoo</em>&#174;" has no space in the
+    source, but joining child strings with " " invents one anyway, and
+    produces "Yoo-hoo ®" and "Form ST-120 ,")."""
+    return re.sub(r"\s+", " ", tag.get_text()).strip()
 
 
 def extract_product_rows(soup: BeautifulSoup) -> list[dict[str, str]]:
@@ -46,7 +55,7 @@ def extract_product_rows(soup: BeautifulSoup) -> list[dict[str, str]]:
         else:
             continue
         for li in ul.find_all("li", recursive=False):
-            text = li.get_text(" ", strip=True)
+            text = get_text(li)
             rows.append(
                 {
                     "section_heading": "Introduction",
@@ -69,7 +78,7 @@ def extract_rule_rows(soup: BeautifulSoup) -> list[dict[str, str]]:
             # Stop once we hit the next section's heading.
             if p.find_previous_sibling("h2") is not h2:
                 break
-            text = p.get_text(" ", strip=True)
+            text = get_text(p)
             if not text:
                 continue
             # Every NY tax bulletin ends with this standard disclaimer

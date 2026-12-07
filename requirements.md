@@ -142,7 +142,7 @@ happens in Stage 3.
   10.5 [x] - Harden the safety check: also stop if a name is an empty string, or if a merged cell has city lines left over with no row to give them to
 
 - [ ] **Step 11 — Clean up the beverages text**
-  11.1 [ ] - Collapse whitespace instead of joining tags with spaces (fixes `Yoo-hoo ®` and `Form ST-120 ,`)
+  11.1 [x] - Collapse whitespace instead of joining tags with spaces (fixes `Yoo-hoo ®` and `Form ST-120 ,`)
   11.2 [ ] - Add the Introduction paragraphs as rule rows (the "most beverages are taxable" default and the definition of a beverage)
   11.3 [ ] - Check: rerun `run_all.sh`, and confirm those rows match the page exactly
 

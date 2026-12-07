@@ -35,5 +35,15 @@
 [x]34. Read requirements.md and execute step 10.3 and mark complete when done
 [x]35. Read requirements.md and execute step 10.4 and mark complete when done
 [x]36. Read requirements.md and execute step 10.5 and mark complete when done
+[x]37. Read requirements.md and execute step 11.1 and mark complete when done
+[ ]38. Read requirements.md and execute step 11.2 and mark complete when done
+[ ]39. Read requirements.md and execute step 11.3 and mark complete when done
+[ ]40. Read requirements.md and execute step 12.1 and mark complete when done
+[ ]41. Read requirements.md and execute step 12.2 and mark complete when done
+[ ]42. Read requirements.md and execute step 12.3 and mark complete when done
+[ ]43. Read requirements.md and execute step 12.4 and mark complete when done
+[ ]44. Read requirements.md and execute step 10.3 and mark complete when done
+[ ]45. Read requirements.md and execute step 10.4 and mark complete when done
+[ ]46. Read requirements.md and execute step 10.5 and mark complete when done
 
 
