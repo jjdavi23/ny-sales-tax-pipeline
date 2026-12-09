@@ -157,8 +157,8 @@ happens in Stage 3.
   13.4 [x] - Check: `import psycopg` works and `psycopg.__version__` prints 3.3.6 (as in class `main.py`), `psql --version` works, and `git check-ignore .env` confirms `.env` is ignored
 
 - [ ] **Step 14 — Create the database and set up access (books Parts 2–3)**
-  14.1 [ ] - One teammate, the owner, runs `CREATE DATABASE` on hopper01 (named however the professor wants; the books DB used first names in alphabetical order plus a suffix) and confirms the Owner and UTF8 encoding with `\l`. The owner runs every build from now on, because only the owner can drop tables
-  14.2 [ ] - The owner grants each teammate and the professor (`ehar`) `CONNECT` on the database and `USAGE` on schema `public`. Table privileges come later, at the end of `schema.sql`
+  14.1 [x] - One teammate, the owner, runs `CREATE DATABASE` on hopper01 (named however the professor wants; the books DB used first names in alphabetical order plus a suffix) and confirms the Owner and UTF8 encoding with `\l`. The owner runs every build from now on, because only the owner can drop tables
+  14.2 [x] - The owner grants each teammate and the professor (`ehar`) `CONNECT` on the database and `USAGE` on schema `public`. Table privileges come later, at the end of `schema.sql`
   14.3 [ ] - Check: each of us connects with `psql` using our own login (on campus or through the VPN), and `connect()` from `store/connect.py` opens and closes a connection; screenshot `\l` and `\dn+`
 
 - [ ] **Step 15 — Design the JSON and the tables, before any code (books Part 5)**
