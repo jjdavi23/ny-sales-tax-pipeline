@@ -150,6 +150,75 @@ happens in Stage 3.
   12.1 [x] - `docs/extraction.md`: explain that the script lost the city names, how we caught it (comparing against word positions), how step 10 fixed it, and redo the Pub 718 check results
 
 
+- [ ] **Step 13 — Set up the class tools**
+  13.1 [ ] - Add `psycopg[binary]==3.3.6` (psycopg 3, the same version as class, never psycopg2) and `python-dotenv==1.2.4` to `requirements.txt`, and install them into `.venv`
+  13.2 [ ] - Keep `DATABASE_URL` in `.env.example`, as in class, and show its format: `DATABASE_URL="postgresql://USERNAME:PASSWORD@hopper01.hpc.stlawu.edu:5432/DATABASE_NAME"`. Each of us creates our own `.env` with our own login, and it's never committed
+  13.3 [ ] - Copy the class `connect.py` into `store/connect.py` (`load_dotenv()`, read `DATABASE_URL`, and the `@contextmanager` `connect()` function), adding the books-project fix of `conn = None` above `try:`. `load_dotenv()` searches upward from the script's folder, so the one `.env` at the repo root works for every script
+  13.4 [ ] - Check: `import psycopg` works and `psycopg.__version__` prints 3.3.6 (as in class `main.py`), `psql --version` works, and `git check-ignore .env` confirms `.env` is ignored
+
+- [ ] **Step 14 — Create the database and set up access (books Parts 2–3)**
+  14.1 [ ] - One teammate, the owner, runs `CREATE DATABASE` on hopper01 (named however the professor wants; the books DB used first names in alphabetical order plus a suffix) and confirms the Owner and UTF8 encoding with `\l`. The owner runs every build from now on, because only the owner can drop tables
+  14.2 [ ] - The owner grants each teammate and the professor (`ehar`) `CONNECT` on the database and `USAGE` on schema `public`. Table privileges come later, at the end of `schema.sql`
+  14.3 [ ] - Check: each of us connects with `psql` using our own login (on campus or through the VPN), and `connect()` from `store/connect.py` opens and closes a connection; screenshot `\l` and `\dn+`
+
+- [ ] **Step 15 — Design the JSON and the tables, before any code (books Part 5)**
+  15.1 [ ] - Write `docs/schema.md`, our documented schema: the structure of `data/processed/ny_sales_tax.json`, with one example object of each kind (nested dicts and lists, like class `json_play.py`), and every field's name, type, whether it's required, and meaning. Planned top-level keys: `sources`; `jurisdictions` (the combined rate split into state, local, and MCTD parts, plus the rate as printed); `aliases`; `beverage_rules` (taxable or not, conditions, example products, and the exact source sentence); `purchase_rules`; and `default_rule`
+  15.2 [ ] - Record every interpretation decision and edge case: fractions to decimals (`8⅜` → 8.375); layered ("tiered") rates (state 4% + local + MCTD ⅜%, from the PDF's footnote); the 12 "– except" counties and their cities (only Yonkers has a different rate); same names for different places (Oneida, Oswego, New York), so the reporting code identifies a jurisdiction, not its name; the 8 "see New York City" rows become aliases; beverage thresholds (juice %, carbonated or not, alcohol %, heated or served in a cup, consumed on the premises); the default rule for beverages that aren't listed; and buyer-based exemptions
+  15.3 [ ] - Add the tables to `docs/schema.md`: each table's primary key, foreign keys, types, NULL rules, and CHECK constraints, and why. Planned tables: `source`; `jurisdiction` (PK `reporting_code`; a city's `county_code` references its county, a foreign key to the same table); `jurisdiction_alias`; `beverage_rule`; `beverage_product` (example products → their rule); and `purchase_rule`
+  15.4 [ ] - Types, following the textbook DDL from HW2: reporting codes as `varchar` (keeping leading zeros, like ISBNs), rates as `numeric(5,3)` (exact, never floating point), and taxable as `boolean`
+  15.5 [ ] - Check: read it together and agree on it before any code is written (schema design is 20% of the grade)
+
+- [ ] **Step 16 — Transform (Stage 3, books Part 6)**
+  16.1 [ ] - Write `transform/transform.py`: pandas reads both CSVs in `data/extracted/`, the script applies the decisions from step 16 to build Python dicts and lists, and it writes `data/processed/ny_sales_tax.json` with `json.dump(..., indent=4, ensure_ascii=False)`, so `8⅜` stays readable UTF-8
+  16.2 [ ] - Interpret the beverage sentences with a hand-written dictionary keyed by each exact source sentence; the script raises `ValueError` if a sentence has no interpretation, so a change in the bulletin's wording can't slip through
+  16.3 [ ] - The script also raises `ValueError` if a rate can't be converted, the parts don't add up to the combined rate, a reporting code or product name repeats, or a CSV row goes unused
+  16.4 [ ] - Print a report like `my_clean.py` did: rows read, records written of each kind, and each decision applied
+  16.5 [ ] - Check: the script runs, and `python -m json.tool` accepts the output
+
+- [ ] **Step 17 — Verify the JSON**
+  17.1 [ ] - Automated: all 85 Pub 718 rows are accounted for (77 jurisdictions — 1 state, 57 counties, 19 cities including NYC — plus 8 aliases); state + local + MCTD equals the combined rate for every jurisdiction; every rule keeps its source sentence
+  17.2 [ ] - Manual (team): compare 10 jurisdictions and 10 beverage rules in the JSON to the PDF and the bulletin by hand
+  17.3 [ ] - Add the results, and the problems we hit, to `docs/schema.md`
+
+- [ ] **Step 18 — Create the tables (`store/schema.sql`)**
+  18.1 [ ] - Write `store/schema.sql` in the books project's order: drop the tables (children first, with `IF EXISTS`), create them with their keys and CHECK constraints, then grant `SELECT` on every table to teammates and `ehar` at the end, because dropping a table throws away its grants
+  18.2 [ ] - The owner runs it: `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f store/schema.sql`
+  18.3 [ ] - Check: `\d` on each table shows the keys and types from step 16, and `\dp` shows the grants; screenshot `\dp`
+
+- [ ] **Step 19 — Load the JSON (`store/load.py`, psycopg 3)**
+  19.1 [ ] - Write `store/load.py`: `json.load` the file, then use `with connect() as conn:` and `with conn.cursor() as cur:` to insert each row with `cur.execute(sql, params)` and `%s` placeholders, never by joining strings into SQL (the "BAD!!!!" example from class). At about 150 rows, plain INSERTs are fine, unlike HW2's 34,620
+  19.2 [ ] - Insert parents first: sources → the state and counties → cities → aliases → beverage rules → beverage products → purchase rules
+  19.3 [ ] - Before committing, compare each table's `count(*)` with the JSON and raise `ValueError` if any differ, then call `conn.commit()`. `connect()` never commits ("commit, or it never happened"), and any error before the commit closes the connection and rolls everything back, so the load is all-or-nothing, like `load.sql` with `ON_ERROR_STOP`
+  19.4 [ ] - Check: after running `schema.sql` and then `load.py`, the counts match the JSON
+
+- [ ] **Step 20 — Verify the database (books Part 8)**
+  20.1 [ ] - Write `store/verify.sql`: run `ANALYZE`, then print each table's row count; screenshot the counts
+  20.2 [ ] - Spot-check the encoding: Yonkers' printed rate displays as `8⅞` (like the books project's accented-title check)
+  20.3 [ ] - Spot-check NULLs: `county_code IS NULL` only for the state, the counties, and New York City, and no field contains the text `'NULL'`
+  20.4 [ ] - Check: `\d` on each table still matches the design in `docs/schema.md`
+
+- [ ] **Step 21 — Sample queries**
+  21.1 [ ] - Write `store/queries.sql`: (1) a jurisdiction's rate by name (Yonkers); (2) a borough through its alias (Brooklyn → New York City); (3) cities whose rate differs from their county's (a self-join, which should return only Yonkers); (4) the MCTD jurisdictions with their state, local, and MCTD parts; (5) how many jurisdictions have each rate (`GROUP BY`); (6) whether a product is taxable (lemonade vs. milk); (7) the full lookup, the tax rate on a product in a jurisdiction (`CASE` for exempt products, and `LEFT JOIN` + `COALESCE` for the default rule)
+  21.2 [ ] - Write `store/lookup.py` in the style of class `get_supplier_info.py`: a function `get_tax(product, jurisdiction) -> str` that uses `connect()`, `conn.cursor(row_factory=dict_row)`, and `%s` parameters, and returns `json.dumps` of the result. `numeric` values come back as `Decimal`, which `json.dumps` can't handle (books guide Part 13), so convert them. Time it (the bonus is under 500 ms). Week 3's API will be built around this function
+  21.3 [ ] - Check: run `queries.sql` with `psql -f` and a few lookups with `lookup.py`, and confirm each answer against the PDF or the bulletin by hand
+
+- [ ] **Step 23 — Make it repeatable (`rebuild.sh`, books Part 9)**
+  22.1 [ ] - Write `rebuild.sh` at the repo root: `#!/bin/bash`, `set -e`, `source .env`, then run `extract/run_all.sh`, `transform/transform.py`, `store/schema.sql` (psql with `ON_ERROR_STOP`), `store/load.py`, and `store/verify.sql`; make it executable with `chmod +x`. Like `run_all.sh`, it never downloads the sources again, and only the owner runs it
+  22.2 [ ] - Check: drop everything, run `./rebuild.sh`, confirm the counts are identical, and time it ("we can rebuild the whole database in N seconds")
+
+- [ ] **Step 24 — Document it (books Part 10)**
+  23.1 [ ] - Write `docs/database.md`, our import-process document, using the books outline: overview, environment (server, PostgreSQL version, Python version), database and access (who has which privileges, and how they were granted), schema, transform decisions, loading (commands and order), verification (counts and spot checks), and how to rebuild
+  23.2 [ ] - Add an "Issues we ran into" section: every error we hit and how we fixed it
+  23.3 [ ] - README: add a "Set up the database" section (`.env`, `store/connect.py`, `./rebuild.sh`), update the repository layout, and tick the JSON and database items in the requirements checklist
+
+**Open questions for the team / professor**
+
+- Where should the database live: hopper01, like the books project, or Cloud SQL (the note
+  on our printed spec)? Only `DATABASE_URL` changes.
+- What should the database be named?
+- Is the written schema in `docs/schema.md` enough as the "schema definition," or do they
+  want a formal JSON Schema file?
+- What goes in the milestone 2 submission, and when is it due?
 
 
 ## Grading rubric
