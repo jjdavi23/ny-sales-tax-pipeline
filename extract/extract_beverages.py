@@ -16,20 +16,35 @@ import re
 import pandas as pd
 from bs4 import BeautifulSoup
 
-RAW_HTML = pathlib.Path(__file__).resolve().parent.parent / "data" / "raw" / "beverages_sold_by_food_stores.html"
-OUT_CSV = pathlib.Path(__file__).resolve().parent.parent / "data" / "extracted" / "beverages.csv"
+REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+RAW_HTML = REPO_ROOT / "data" / "raw" / "beverages_sold_by_food_stores.html"
+OUT_CSV = REPO_ROOT / "data" / "extracted" / "beverages.csv"
 
-COLUMNS = ["section_heading", "product", "taxable_or_exempt", "conditions", "original_sentence"]
+COLUMNS = [
+    "section_heading",
+    "product",
+    "taxable_or_exempt",
+    "conditions",
+    "original_sentence",
+]
 
 # These h2 sections describe buyer/transaction rules (e.g. resale
 # certificates), not product taxability, and get one row per paragraph.
 # Introduction is included for its lead-in paragraphs (the "most beverages
 # are taxable" default and the definition of a beverage) — its two product
 # bullet lists are still pulled separately by extract_product_rows.
-RULE_SECTIONS = {"Introduction", "Bottle deposits", "Exempt purchasers", "Purchases for resale"}
+RULE_SECTIONS = {
+    "Introduction",
+    "Bottle deposits",
+    "Exempt purchasers",
+    "Purchases for resale",
+}
 
 # These h2 sections are cross-references or bibliography, not tax rules.
-SKIPPED_SECTIONS = {"Coupons and food stamps", "References and other useful information"}
+SKIPPED_SECTIONS = {
+    "Coupons and food stamps",
+    "References and other useful information",
+}
 
 
 def get_text(tag) -> str:

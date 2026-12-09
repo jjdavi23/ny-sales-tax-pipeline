@@ -18,7 +18,10 @@ import urllib.request  # lets us make HTTP requests to download things from the 
 #
 SOURCES = {
     "https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf": "pub718.pdf",
-    "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/beverages_sold_by_food_stores.htm": "beverages_sold_by_food_stores.html",
+    (
+        "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/"
+        "beverages_sold_by_food_stores.htm"
+    ): "beverages_sold_by_food_stores.html",
 }
 
 # Figure out, on disk, where "data/raw/" lives — this is the folder the rest

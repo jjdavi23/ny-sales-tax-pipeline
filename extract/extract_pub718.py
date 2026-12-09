@@ -13,14 +13,15 @@ import pathlib
 import pandas as pd
 import pdfplumber
 
-RAW_PDF = pathlib.Path(__file__).resolve().parent.parent / "data" / "raw" / "pub718.pdf"
-OUT_CSV = pathlib.Path(__file__).resolve().parent.parent / "data" / "extracted" / "pub718_rates.csv"
+REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+RAW_PDF = REPO_ROOT / "data" / "raw" / "pub718.pdf"
+OUT_CSV = REPO_ROOT / "data" / "extracted" / "pub718_rates.csv"
 
 COLUMNS = ["jurisdiction", "rate", "reporting_code", "footnote_marker"]
 
 
 def split_footnote_marker(jurisdiction: str | None) -> tuple[str, str]:
-    """Pull a leading '*' (the MCTD-surcharge footnote marker) off a jurisdiction name."""
+    """Pull a leading '*' (the MCTD-surcharge footnote marker) off a name."""
     if jurisdiction is None:
         return "", ""
     jurisdiction = jurisdiction.strip()
@@ -29,7 +30,9 @@ def split_footnote_marker(jurisdiction: str | None) -> tuple[str, str]:
     return jurisdiction, ""
 
 
-def resolve_names(data_rows: list[list[str | None]], group_start: int) -> dict[int, str | None]:
+def resolve_names(
+    data_rows: list[list[str | None]], group_start: int
+) -> dict[int, str | None]:
     """Assign a name to every non-blank cell in one column group.
 
     pdfplumber merges a multi-line jurisdiction cell (e.g. a county "except"

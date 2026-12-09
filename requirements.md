@@ -151,10 +151,10 @@ happens in Stage 3.
 
 
 - [ ] **Step 13 — Set up the class tools**
-  13.1 [ ] - Add `psycopg[binary]==3.3.6` (psycopg 3, the same version as class, never psycopg2) and `python-dotenv==1.2.4` to `requirements.txt`, and install them into `.venv`
-  13.2 [ ] - Keep `DATABASE_URL` in `.env.example`, as in class, and show its format: `DATABASE_URL="postgresql://USERNAME:PASSWORD@hopper01.hpc.stlawu.edu:5432/DATABASE_NAME"`. Each of us creates our own `.env` with our own login, and it's never committed
-  13.3 [ ] - Copy the class `connect.py` into `store/connect.py` (`load_dotenv()`, read `DATABASE_URL`, and the `@contextmanager` `connect()` function), adding the books-project fix of `conn = None` above `try:`. `load_dotenv()` searches upward from the script's folder, so the one `.env` at the repo root works for every script
-  13.4 [ ] - Check: `import psycopg` works and `psycopg.__version__` prints 3.3.6 (as in class `main.py`), `psql --version` works, and `git check-ignore .env` confirms `.env` is ignored
+  13.1 [x] - Add `psycopg[binary]==3.3.6` (psycopg 3, the same version as class, never psycopg2) and `python-dotenv==1.2.4` to `requirements.txt`, and install them into `.venv`
+  13.2 [x] - Keep `DATABASE_URL` in `.env.example`, as in class, and show its format: `DATABASE_URL="postgresql://USERNAME:PASSWORD@hopper01.hpc.stlawu.edu:5432/DATABASE_NAME"`. Each of us creates our own `.env` with our own login, and it's never committed
+  13.3 [x] - Copy the class `connect.py` into `store/connect.py` (`load_dotenv()`, read `DATABASE_URL`, and the `@contextmanager` `connect()` function), adding the books-project fix of `conn = None` above `try:`. `load_dotenv()` searches upward from the script's folder, so the one `.env` at the repo root works for every script
+  13.4 [x] - Check: `import psycopg` works and `psycopg.__version__` prints 3.3.6 (as in class `main.py`), `psql --version` works, and `git check-ignore .env` confirms `.env` is ignored
 
 - [ ] **Step 14 — Create the database and set up access (books Parts 2–3)**
   14.1 [ ] - One teammate, the owner, runs `CREATE DATABASE` on hopper01 (named however the professor wants; the books DB used first names in alphabetical order plus a suffix) and confirms the Owner and UTF8 encoding with `\l`. The owner runs every build from now on, because only the owner can drop tables

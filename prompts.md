@@ -42,9 +42,23 @@
 [x]41. docs/source.md: "except" cities have their own reporting code, and only Yonkers has a different rate; remove "legally required" update the 
 README and say Python 3.11+ is required
 [ ]42. Tick Stages 1–2 in the README checklist
-[ ]43. Read requirements.md and execute step 12.4 and mark complete when done
-[ ]44. Read requirements.md and execute step 10.3 and mark complete when done
-[ ]45. Read requirements.md and execute step 10.4 and mark complete when done
-[ ]46. Read requirements.md and execute step 10.5 and mark complete when done
-
-
+[x]43. Read requirements.md and execute step 13.1 and mark complete when done
+[x]44. Read requirements.md and execute step 13.2 and mark complete when done
+[x]45. Read requirements.md and execute step 13.3 and mark complete when done
+[x]46. Read requirements.md and execute step 13.4 and mark complete when done
+[ ]47. Read requirements.md and execute step 14.1 and mark complete when done
+[ ]48. Read requirements.md and execute step 14.2 and mark complete when done
+[ ]49. Read requirements.md and execute step 14.3rea     and mark complete when done
+[ ]50. Read requirements.md and execute step 15.1 and mark complete when done
+[ ]51. Read requirements.md and execute step 15.2 and mark complete when done
+[ ]52. Read requirements.md and execute step 15.3 and mark complete when done
+[ ]53. Read requirements.md and execute step 15.4 and mark complete when done
+[ ]54. Read requirements.md and execute step 15.5 and mark complete when done
+[ ]55. Read requirements.md and execute step 16.1 and mark complete when done
+[ ]56. Read requirements.md and execute step 16.2 and mark complete when done
+[ ]57. Read requirements.md and execute step 16.3 and mark complete when done
+[ ]58. Read requirements.md and execute step 16.4 and mark complete when done
+[ ]59. Read requirements.md and execute step 16.5 and mark complete when done
+[ ]60. Read requirements.md and execute step 10.3 and mark complete when done
+[ ]61. Read requirements.md and execute step 10.4 and mark complete when done
+[ ]62. Read requirements.md and execute step 10.5 and mark complete when done
