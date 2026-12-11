@@ -198,10 +198,10 @@ Every design choice, with the alternatives and why, is logged in [`docs/decision
   17.3 [x] - Add the results, and the problems we hit, to `docs/schema.md`
 
 - [ ] **Step 18 — Create the tables (`store/schema.sql`)**
-  18.1 [ ] - Write `store/schema.sql` in the books project's order: drop the tables (children first, with `IF EXISTS`), create them with their keys and CHECK constraints, then grant `SELECT` on every table to teammates and `ehar` at the end, because dropping a table throws away its grants
-  18.2 [ ] - Add an index on each column we search by name (`lower(name)` on `jurisdiction` and `jurisdiction_alias`, `lower(search_term)` on `beverage_product`) — "index it if you search by name a lot" (Nov 9)
-  18.3 [ ] - The owner runs it: `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f store/schema.sql`
-  18.4 [ ] - Check: `\d` on each table shows the keys, types, and indexes from step 15, and `\dp` shows the grants; screenshot `\dp`
+  18.1 [x] - Write `store/schema.sql` in the books project's order: drop the tables (children first, with `IF EXISTS`), create them with their keys and CHECK constraints, then grant `SELECT` on every table to teammates and `ehar` at the end, because dropping a table throws away its grants
+  18.2 [x] - Add an index on each column we search by name (`lower(name)` on `jurisdiction` and `jurisdiction_alias`, `lower(search_term)` on `beverage_product`) — "index it if you search by name a lot" (Nov 9)
+  18.3 [x] - The owner runs it: `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f store/schema.sql`
+  18.4 [x] - Check: `\d` on each table shows the keys, types, and indexes from step 15, and `\dp` shows the grants; screenshot `\dp`
 
 - [ ] **Step 19 — Load the JSON (`store/load.py`, psycopg 3)**
   19.1 [ ] - Write `store/load.py`: `json.load` the file, then use `with connect() as conn:` and `with conn.cursor() as cur:` to insert each row with `cur.execute(sql, params)` and `%s` placeholders, never by joining strings into SQL (the "BAD!!!!" example from class). At about 150 rows, plain INSERTs are fine, unlike HW2's 34,620
