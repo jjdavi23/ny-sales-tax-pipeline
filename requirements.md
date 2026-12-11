@@ -99,7 +99,7 @@ happens in Stage 3.
   3.2 [x]- Fill in the Pub 718 section of `docs/source.md`: edition, update cadence, reliability, structure
   3.3 [x]- Check: read the section and see if you agree with it
 
-- [ ] **Step 4 — Evaluate the beverages bulletin (Stage 1)**
+- [x] **Step 4 — Evaluate the beverages bulletin (Stage 1)**
   4.1 [x] - Inspect the page with `file` and `head`, then read it: how products are grouped, 
       where it says taxable vs. exempt, and any conditions or exceptions
   4.2 [x]- Fill in the bulletin section of `docs/source.md`
@@ -149,12 +149,12 @@ happens in Stage 3.
   10.4 [x] - Check: rerun `run_all.sh` → 85 rows, 0 blank names, `wc -l` = 86, and the rows read `Ogdensburg (city),8,4012,` and `Yonkers (city),8⅞,6511,*`
   10.5 [x] - Harden the safety check: also stop if a name is an empty string, or if a merged cell has city lines left over with no row to give them to
 
-- [ ] **Step 11 — Clean up the beverages text**
+- [x] **Step 11 — Clean up the beverages text**
   11.1 [x] - Collapse whitespace instead of joining tags with spaces (fixes `Yoo-hoo ®` and `Form ST-120 ,`)
   11.2 [x] - Add the Introduction paragraphs as rule rows (the "most beverages are taxable" default and the definition of a beverage)
   11.3 [x] - Check: rerun `run_all.sh`, and confirm those rows match the page exactly
 
-- [ ] **Step 12 — Correct the docs**
+- [x] **Step 12 — Correct the docs**
   12.1 [x] - `docs/extraction.md`: explain that the script lost the city names, how we caught it (comparing against word positions), how step 10 fixed it, and redo the Pub 718 check results
 
 
@@ -163,13 +163,13 @@ happens in Stage 3.
 Same rules as Week 1: one prompt per step, log it in `prompts.md`, commit and push, and stop to report.
 Every design choice, with the alternatives and why, is logged in [`docs/decisions.md`](docs/decisions.md).
 
-- [ ] **Step 13 — Set up the class tools**
+- [x] **Step 13 — Set up the class tools**
   13.1 [x] - Add `psycopg[binary]==3.3.6` (psycopg 3, the same version as class, never psycopg2) and `python-dotenv==1.2.4` to `requirements.txt`, and install them into `.venv`
   13.2 [x] - Keep `DATABASE_URL` in `.env.example`, as in class, and show its format: `DATABASE_URL="postgresql://USERNAME:PASSWORD@hopper01.hpc.stlawu.edu:5432/DATABASE_NAME"`. Each of us creates our own `.env` with our own login, and it's never committed
   13.3 [x] - Copy the class `connect.py` into `store/connect.py` (`load_dotenv()`, read `DATABASE_URL`, and the `@contextmanager` `connect()` function), adding the books-project fix of `conn = None` above `try:`. `load_dotenv()` searches upward from the script's folder, so the one `.env` at the repo root works for every script
   13.4 [x] - Check: `import psycopg` works and `psycopg.__version__` prints 3.3.6 (as in class `main.py`), `psql --version` works, and `git check-ignore .env` confirms `.env` is ignored
 
-- [ ] **Step 14 — Create the database and set up access (books Parts 2–3)**
+- [x] **Step 14 — Create the database and set up access (books Parts 2–3)**
   14.1 [x] - One teammate, the owner, runs `CREATE DATABASE` on hopper01 (named however the professor wants; the books DB used first names in alphabetical order plus a suffix) and confirms the Owner and UTF8 encoding with `\l`. The owner runs every build from now on, because only the owner can drop tables
   14.2 [x] - The owner grants each teammate and the professor (`ehar`) `CONNECT` on the database and `USAGE` on schema `public`. Table privileges come later, at the end of `schema.sql`
   14.3 [x] - Check: each of us connects with `psql` using our own login (on campus or through the VPN), and `connect()` from `store/connect.py` opens and closes a connection; screenshot `\l` and `\dn+`
@@ -184,7 +184,7 @@ Every design choice, with the alternatives and why, is logged in [`docs/decision
   15.7 [x] - Write `docs/normalization.md`, the relational-theory analysis the professor will ask for (Nov 11–30): start from the extracted CSV as one "mega-relation" (like the Nov 18 book-review example), list its functional dependencies (e.g. `reporting_code → name, rate, county_code`; `county_code → county rate`), use attribute closure to prove each table's key ({X}⁺ = all attributes), show the BCNF decomposition step by step (find a violating α → β, split into αβ and α ∪ (R − β)), state why each split is lossless, then check every final table for BCNF and for multivalued dependencies / 4NF (e.g. a rule's example products and its search terms are independent lists, which is why they're rows in `beverage_product`, not two columns of one table)
   15.8 [ ] - Check: read it together and agree on it before any code is written (schema design is 20% of the grade)
 
-- [ ] **Step 16 — Transform (Stage 3, books Part 6)**
+- [x] **Step 16 — Transform (Stage 3, books Part 6)**
   16.1 [x] - Write `transform/transform.py`: pandas reads both CSVs in `data/extracted/`, the script applies the decisions from step 15 to build Python dicts and lists, and it writes `data/processed/ny_sales_tax.json` with `json.dump(..., indent=4, ensure_ascii=False)`, so `8⅜` stays readable UTF-8
   16.2 [x] - Interpret the beverage sentences with a hand-written dictionary keyed by each exact source sentence (taxable or not, conditions, and search terms such as "lemonade", "beer", "milk"); the script raises `ValueError` if a sentence has no interpretation, so a change in the bulletin's wording can't slip through
   16.3 [x] - Add the spelling-variant aliases from 15.1 (e.g. "Saint Lawrence", "Staten Island") as a hand-written dictionary in the script, each pointing at a reporting code
@@ -197,36 +197,36 @@ Every design choice, with the alternatives and why, is logged in [`docs/decision
   17.2 [ ] - Manual (team): compare 10 jurisdictions and 10 beverage rules in the JSON to the PDF and the bulletin by hand
   17.3 [x] - Add the results, and the problems we hit, to `docs/schema.md`
 
-- [ ] **Step 18 — Create the tables (`store/schema.sql`)**
+- [x] **Step 18 — Create the tables (`store/schema.sql`)**
   18.1 [x] - Write `store/schema.sql` in the books project's order: drop the tables (children first, with `IF EXISTS`), create them with their keys and CHECK constraints, then grant `SELECT` on every table to teammates and `ehar` at the end, because dropping a table throws away its grants
   18.2 [x] - Add an index on each column we search by name (`lower(name)` on `jurisdiction` and `jurisdiction_alias`, `lower(search_term)` on `beverage_product`) — "index it if you search by name a lot" (Nov 9)
   18.3 [x] - The owner runs it: `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f store/schema.sql`
   18.4 [x] - Check: `\d` on each table shows the keys, types, and indexes from step 15, and `\dp` shows the grants; screenshot `\dp`
 
-- [ ] **Step 19 — Load the JSON (`store/load.py`, psycopg 3)**
+- [x] **Step 19 — Load the JSON (`store/load.py`, psycopg 3)**
   19.1 [x] - Write `store/load.py`: `json.load` the file, then use `with connect() as conn:` and `with conn.cursor() as cur:` to insert each row with `cur.execute(sql, params)` and `%s` placeholders, never by joining strings into SQL (the "BAD!!!!" example from class). At about 150 rows, plain INSERTs are fine, unlike HW2's 34,620
   19.2 [x] - Insert parents first: sources → the state and counties → cities → aliases → beverage rules → beverage products → purchase rules
   19.3 [x] - Before committing, compare each table's `count(*)` with the JSON and raise `ValueError` if any differ, then call `conn.commit()`. `connect()` never commits ("commit, or it never happened"), and any error before the commit closes the connection and rolls everything back, so the load is all-or-nothing, like `load.sql` with `ON_ERROR_STOP`
   19.4 [x] - Check: after running `schema.sql` and then `load.py`, the counts match the JSON
 
-- [ ] **Step 20 — Verify the database (books Part 8)**
+- [x] **Step 20 — Verify the database (books Part 8)**
   20.1 [x] - Write `store/verify.sql`: run `ANALYZE`, then print each table's row count; screenshot the counts
   20.2 [x] - Spot-check the encoding: Yonkers' printed rate displays as `8⅞` (like the books project's accented-title check)
   20.3 [x] - Spot-check NULLs: `county_code IS NULL` only for the state, the counties, and New York City, and no field contains the text `'NULL'`
   20.4 [x] - Check: `\d` on each table still matches the design in `docs/schema.md` and the ER diagram
 
-- [ ] **Step 21 — Sample queries**
+- [x] **Step 21 — Sample queries**
   21.1 [x] - Write `store/queries.sql`: (1) a jurisdiction's rate by name (Yonkers); (2) a borough through its alias (Brooklyn → New York City); (3) cities whose rate differs from their county's (a self-join, which should return only Yonkers); (4) the MCTD jurisdictions with their state, local, and MCTD parts; (5) how many jurisdictions have each rate (`GROUP BY`); (6) whether a product is taxable (lemonade vs. milk); (7) the full lookup, the tax rate on a product in a jurisdiction (`CASE` for exempt products, and `LEFT JOIN` + `COALESCE` for the default rule)
   21.2 [x] - Write `store/lookup.py` in the style of class `get_supplier_info.py`: functions `get_tax(product, jurisdiction)`, `find_jurisdictions(name)`, and `list_beverage_rules()` that use `connect()`, `conn.cursor(row_factory=dict_row)`, and `%s` parameters. Allow partial matches the way the class "study" comment asks: `WHERE lower(name) LIKE %s` with `('%' + name.lower() + '%',)` as the parameter, never pasted into the SQL. Have them **return a list of dicts** (FastAPI turns those into JSON itself in Week 3) and `print(json.dumps(...))` only in the `__main__` block. `numeric` values come back as `Decimal`, which `json.dumps` can't handle (books guide Part 13), so convert them
   21.3 [x] - Time each lookup (the bonus is under 500 ms) and write the times down for the presentation
   21.4 [x] - Check: run `queries.sql` with `psql -f` and a few lookups with `lookup.py`, and confirm each answer against the PDF or the bulletin by hand
 
-- [ ] **Step 22 — Make it repeatable (`rebuild.sh`, books Part 9)**
+- [x] **Step 22 — Make it repeatable (`rebuild.sh`, books Part 9)**
   22.1 [x] - Write `rebuild.sh` at the repo root: `#!/bin/bash`, `set -e`, `source .env`, then run `extract/run_all.sh`, `transform/transform.py`, `store/schema.sql` (psql with `ON_ERROR_STOP`), `store/load.py`, and `store/verify.sql`; make it executable with `chmod +x`. Like `run_all.sh`, it never downloads the sources again, and only the owner runs it
   22.2 [x] - Make `run_all.sh` and `rebuild.sh` also work in Git Bash on Windows, where the venv's Python is `.venv/Scripts/python` instead of `.venv/bin/python`
   22.3 [x] - Check: drop everything, run `./rebuild.sh`, confirm the counts are identical, and time it ("we can rebuild the whole database in N seconds")
 
-- [ ] **Step 23 — Document it (books Part 10)**
+- [x] **Step 23 — Document it (books Part 10)**
   23.1 [x] - Write `docs/database.md`, our import-process document, using the books outline: overview, environment (server, PostgreSQL version, Python version), database and access (who has which privileges, and how they were granted), schema, transform decisions, loading (commands and order), verification (counts and spot checks), and how to rebuild
   23.2 [x] - Add an "Issues we ran into" section: every error we hit and how we fixed it
   23.3 [x] - README: add a "Set up the database" section (`.env`, `store/connect.py`, `./rebuild.sh`), update the repository layout, and tick the JSON and database items in the requirements checklist
