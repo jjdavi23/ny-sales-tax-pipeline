@@ -367,4 +367,37 @@ The class version of this diagram, drawn in Visual Paradigm, goes in
 
 ## 5. Verification (Step 17)
 
-Results are recorded below once Step 17 runs.
+### Automated (17.1): `transform/check_json.py`
+
+The check script deliberately doesn't reuse any of `transform.py`'s code. It reads the
+raw PDF and HTML in `data/raw/` again and compares the JSON against them, so a bug in
+the transform can't hide itself. **Result: all checks passed.**
+
+- **All 85 Publication 718 rows are accounted for:** 77 jurisdictions (1 state, 57
+  counties, 19 cities including New York City) plus 8 aliases. Every jurisdiction's
+  `*`, printed name, printed rate, and reporting code appear together, verbatim, as one
+  row of the PDF's text, and so does every "see New York City" alias.
+- **Every rate is read correctly:** each combined rate equals its printed fraction read
+  independently with Python's `unicodedata.numeric` (`⅜` → 0.375), and equals state +
+  local + MCTD. Each MCTD part is ⅜ exactly when the row is marked `*`.
+- **Every city's county exists, is a county, and shares its MCTD status.**
+- **Every rule keeps its source sentence:** all 26 sentences (21 beverage rules, the
+  default rule, 4 purchase rules) appear verbatim in the bulletin. There are 11 taxable
+  and 10 nontaxable beverage rules, as in the bulletin's two lists.
+- **Both source checksums match `data/raw/MANIFEST.md`.**
+- `python -m json.tool` accepts the file (Step 16.6).
+
+### Manual (17.2)
+
+To be done by the team: compare 10 jurisdictions and 10 beverage rules in the JSON to the
+PDF and the bulletin by hand, and record them here.
+
+### Problems we hit
+
+- **Our checker misread the HTML at first.** `get_text(" ")` puts a space at every tag
+  boundary, so a link in the middle of a sentence became `Form ST-120 , Resale Certificate .`
+  and the resale rule "wasn't found". The JSON was right; the checker now uses
+  `get_text()` with no separator (the same lesson as Step 11.1).
+- **Keeping MCTD membership on every row would have broken 3NF.** Working through the
+  FDs (Step 15.7) showed that a city's `*` is always its county's. We moved membership
+  into its own table and added a check that the PDF agrees with itself on this.

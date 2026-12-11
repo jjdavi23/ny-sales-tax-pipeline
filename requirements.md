@@ -193,9 +193,9 @@ Every design choice, with the alternatives and why, is logged in [`docs/decision
   16.6 [x] - Check: the script runs, and `python -m json.tool` accepts the output
 
 - [ ] **Step 17 — Verify the JSON**
-  17.1 [ ] - Automated: all 85 Pub 718 rows are accounted for (77 jurisdictions — 1 state, 57 counties, 19 cities including NYC — plus 8 aliases); state + local + MCTD equals the combined rate for every jurisdiction; every rule keeps its source sentence
+  17.1 [x] - Automated: all 85 Pub 718 rows are accounted for (77 jurisdictions — 1 state, 57 counties, 19 cities including NYC — plus 8 aliases); state + local + MCTD equals the combined rate for every jurisdiction; every rule keeps its source sentence
   17.2 [ ] - Manual (team): compare 10 jurisdictions and 10 beverage rules in the JSON to the PDF and the bulletin by hand
-  17.3 [ ] - Add the results, and the problems we hit, to `docs/schema.md`
+  17.3 [x] - Add the results, and the problems we hit, to `docs/schema.md`
 
 - [ ] **Step 18 — Create the tables (`store/schema.sql`)**
   18.1 [ ] - Write `store/schema.sql` in the books project's order: drop the tables (children first, with `IF EXISTS`), create them with their keys and CHECK constraints, then grant `SELECT` on every table to teammates and `ehar` at the end, because dropping a table throws away its grants

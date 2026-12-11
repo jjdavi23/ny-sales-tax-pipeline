@@ -34,3 +34,5 @@ choices behind the pipeline and the design.
 | D24 | 15.4 | Search terms are rows in `beverage_term` (term, rule_id), stored in lowercase | A list or text column on the rule | 1NF; and one list instead of separate example and term lists avoids a 4NF violation |
 | D25 | 15.5 | Reporting codes `varchar(4)`; rates `numeric(5,3)`; flags `boolean` | Integers and floats | Leading zeros (`0021`); exact decimals, as in the Homework 2 DDL |
 | D26 | 15.6 | The ER diagram is drawn in Mermaid in `schema.md`, so it renders on GitHub; the Visual Paradigm version is drawn by the team | Visual Paradigm only | Visual Paradigm isn't installed on the machine that wrote the docs; GitHub shows Mermaid directly |
+| D27 | 16 | `transform.py` stops with a `ValueError` on anything unexpected instead of guessing or skipping | Log a warning and carry on | A new edition of a source should stop the pipeline, not quietly produce wrong data |
+| D28 | 17.1 | The JSON check re-reads the raw PDF and HTML and shares no code with the transform | Re-check the transform's output against the CSVs | Checking against the original catches bugs in both extraction and transformation |
