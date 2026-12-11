@@ -222,9 +222,9 @@ Every design choice, with the alternatives and why, is logged in [`docs/decision
   21.4 [x] - Check: run `queries.sql` with `psql -f` and a few lookups with `lookup.py`, and confirm each answer against the PDF or the bulletin by hand
 
 - [ ] **Step 22 — Make it repeatable (`rebuild.sh`, books Part 9)**
-  22.1 [ ] - Write `rebuild.sh` at the repo root: `#!/bin/bash`, `set -e`, `source .env`, then run `extract/run_all.sh`, `transform/transform.py`, `store/schema.sql` (psql with `ON_ERROR_STOP`), `store/load.py`, and `store/verify.sql`; make it executable with `chmod +x`. Like `run_all.sh`, it never downloads the sources again, and only the owner runs it
-  22.2 [ ] - Make `run_all.sh` and `rebuild.sh` also work in Git Bash on Windows, where the venv's Python is `.venv/Scripts/python` instead of `.venv/bin/python`
-  22.3 [ ] - Check: drop everything, run `./rebuild.sh`, confirm the counts are identical, and time it ("we can rebuild the whole database in N seconds")
+  22.1 [x] - Write `rebuild.sh` at the repo root: `#!/bin/bash`, `set -e`, `source .env`, then run `extract/run_all.sh`, `transform/transform.py`, `store/schema.sql` (psql with `ON_ERROR_STOP`), `store/load.py`, and `store/verify.sql`; make it executable with `chmod +x`. Like `run_all.sh`, it never downloads the sources again, and only the owner runs it
+  22.2 [x] - Make `run_all.sh` and `rebuild.sh` also work in Git Bash on Windows, where the venv's Python is `.venv/Scripts/python` instead of `.venv/bin/python`
+  22.3 [x] - Check: drop everything, run `./rebuild.sh`, confirm the counts are identical, and time it ("we can rebuild the whole database in N seconds")
 
 - [ ] **Step 23 — Document it (books Part 10)**
   23.1 [ ] - Write `docs/database.md`, our import-process document, using the books outline: overview, environment (server, PostgreSQL version, Python version), database and access (who has which privileges, and how they were granted), schema, transform decisions, loading (commands and order), verification (counts and spot checks), and how to rebuild

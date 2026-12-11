@@ -4,5 +4,13 @@ set -e
 
 cd "$(dirname "$0")/.."
 
-.venv/bin/python extract/extract_pub718.py
-.venv/bin/python extract/extract_beverages.py
+# The venv's Python is .venv/bin/python on macOS and Linux, and
+# .venv/Scripts/python in Git Bash on Windows.
+if [ -x .venv/bin/python ]; then
+    PYTHON=.venv/bin/python
+else
+    PYTHON=.venv/Scripts/python
+fi
+
+"$PYTHON" extract/extract_pub718.py
+"$PYTHON" extract/extract_beverages.py

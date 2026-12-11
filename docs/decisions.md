@@ -48,3 +48,6 @@ choices behind the pipeline and the design.
 | D38 | 21 | Escape `%` and `_` in user input before a `LIKE` | Pass it through | Typing `%` would otherwise match every row |
 | D39 | 21 | `numeric` values are turned into floats before returning | Strings; `Decimal` | `json.dumps` can't handle `Decimal`; every rate is a multiple of ⅛, so the float is exact |
 | D40 | 21 | Each function opens its own connection with `connect()`, as in class | A shared connection pool | Matches the class pattern; each lookup still takes about 30–55 ms from campus, well under 500 ms |
+| D41 | 22 | `rebuild.sh` also runs `check_json.py` between the transform and the load | Only the steps in the plan | Bad JSON should stop the rebuild before it reaches the database |
+| D42 | 22.2 | Scripts pick `.venv/bin/python` or `.venv/Scripts/python`, whichever exists, and set UTF-8 for Python and psql output | Separate Windows scripts | One script for teammates on macOS and in Git Bash on Windows |
+| D43 | 22.2 | `.gitattributes` keeps `*.sh` files at LF line endings | Rely on each computer's git settings | Git on Windows can check files out with CRLF endings, and bash then fails on the carriage returns |
