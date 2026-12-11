@@ -42,3 +42,9 @@ choices behind the pipeline and the design.
 | D32 | 19 | `load.py` sends rates to psycopg as strings (`"8.375"`) | Send the Python numbers | PostgreSQL then parses them straight into `numeric`, with no float conversion in between |
 | D33 | 19 | `mctd_member` and `rate_notation` rows are derived during the load, from the JSON's per-place `in_mctd` and printed rate | Separate keys in the JSON | The JSON stays easy to read row by row; the database stores each fact once |
 | D34 | 20 | `verify.sql` prints each check beside its expected value, then raises an exception in a `DO` block if any failed | Print only | People can read the results, and `rebuild.sh` stops when something is wrong |
+| D35 | 21 | Lookups try exact matches first and fall back to partial (`LIKE '%…%'`) only when nothing matches exactly | Always partial; always exact | "lemonade" must find the fruit-drink rule, not also "hard lemonade"; "lawrence" should still find St. Lawrence |
+| D36 | 21 | The lookup is one SQL query (CTEs for the matching, `CASE` for exempt rates), not several queries joined up in Python | Separate queries per step | One round trip to the database; the logic can be read and tested in psql |
+| D37 | 21 | Named placeholders (`%(product)s`) in `lookup.py` | Positional `%s` | The same value is used several times in one query; it's still psycopg's parameter passing, never string joining |
+| D38 | 21 | Escape `%` and `_` in user input before a `LIKE` | Pass it through | Typing `%` would otherwise match every row |
+| D39 | 21 | `numeric` values are turned into floats before returning | Strings; `Decimal` | `json.dumps` can't handle `Decimal`; every rate is a multiple of ⅛, so the float is exact |
+| D40 | 21 | Each function opens its own connection with `connect()`, as in class | A shared connection pool | Matches the class pattern; each lookup still takes about 30–55 ms from campus, well under 500 ms |
