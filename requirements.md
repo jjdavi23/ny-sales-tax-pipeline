@@ -185,12 +185,12 @@ Every design choice, with the alternatives and why, is logged in [`docs/decision
   15.8 [ ] - Check: read it together and agree on it before any code is written (schema design is 20% of the grade)
 
 - [ ] **Step 16 — Transform (Stage 3, books Part 6)**
-  16.1 [ ] - Write `transform/transform.py`: pandas reads both CSVs in `data/extracted/`, the script applies the decisions from step 15 to build Python dicts and lists, and it writes `data/processed/ny_sales_tax.json` with `json.dump(..., indent=4, ensure_ascii=False)`, so `8⅜` stays readable UTF-8
-  16.2 [ ] - Interpret the beverage sentences with a hand-written dictionary keyed by each exact source sentence (taxable or not, conditions, and search terms such as "lemonade", "beer", "milk"); the script raises `ValueError` if a sentence has no interpretation, so a change in the bulletin's wording can't slip through
-  16.3 [ ] - Add the spelling-variant aliases from 15.1 (e.g. "Saint Lawrence", "Staten Island") as a hand-written dictionary in the script, each pointing at a reporting code
-  16.4 [ ] - The script also raises `ValueError` if a rate can't be converted, the parts don't add up to the combined rate, a reporting code or product name repeats, or a CSV row goes unused
-  16.5 [ ] - Print a report like `my_clean.py` did: rows read, records written of each kind, and each decision applied
-  16.6 [ ] - Check: the script runs, and `python -m json.tool` accepts the output
+  16.1 [x] - Write `transform/transform.py`: pandas reads both CSVs in `data/extracted/`, the script applies the decisions from step 15 to build Python dicts and lists, and it writes `data/processed/ny_sales_tax.json` with `json.dump(..., indent=4, ensure_ascii=False)`, so `8⅜` stays readable UTF-8
+  16.2 [x] - Interpret the beverage sentences with a hand-written dictionary keyed by each exact source sentence (taxable or not, conditions, and search terms such as "lemonade", "beer", "milk"); the script raises `ValueError` if a sentence has no interpretation, so a change in the bulletin's wording can't slip through
+  16.3 [x] - Add the spelling-variant aliases from 15.1 (e.g. "Saint Lawrence", "Staten Island") as a hand-written dictionary in the script, each pointing at a reporting code
+  16.4 [x] - The script also raises `ValueError` if a rate can't be converted, the parts don't add up to the combined rate, a reporting code or product name repeats, or a CSV row goes unused
+  16.5 [x] - Print a report like `my_clean.py` did: rows read, records written of each kind, and each decision applied
+  16.6 [x] - Check: the script runs, and `python -m json.tool` accepts the output
 
 - [ ] **Step 17 — Verify the JSON**
   17.1 [ ] - Automated: all 85 Pub 718 rows are accounted for (77 jurisdictions — 1 state, 57 counties, 19 cities including NYC — plus 8 aliases); state + local + MCTD equals the combined rate for every jurisdiction; every rule keeps its source sentence

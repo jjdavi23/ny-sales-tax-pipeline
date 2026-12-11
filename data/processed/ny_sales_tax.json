@@ -1,0 +1,1746 @@
+{
+    "sources": [
+        {
+            "source_id": "pub718",
+            "title": "Publication 718, New York State Sales and Use Tax Rates by Jurisdiction",
+            "publisher": "New York State Department of Taxation and Finance",
+            "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf",
+            "format": "PDF",
+            "edition": "Publication 718 (2/25)",
+            "effective_date": "2025-03-01",
+            "downloaded_on": "2026-12-03",
+            "sha256": "697364430b70f44db8d6a5b89b743afa97d0ebb2daa0d53a728b8c253aa7d127",
+            "scope_note": null
+        },
+        {
+            "source_id": "tb-st-65",
+            "title": "Tax Bulletin ST-65, Beverages Sold by Food Stores",
+            "publisher": "New York State Department of Taxation and Finance",
+            "url": "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/beverages_sold_by_food_stores.htm",
+            "format": "HTML",
+            "edition": "TB-ST-65, updated October 16, 2026",
+            "effective_date": null,
+            "downloaded_on": "2026-12-03",
+            "sha256": "719485c05e7e3205ed973258c2716f0e3fd6b25937f07f97c8f4946103bc5478",
+            "scope_note": "Beverages are liquids that are suitable for humans to drink. Beverages also include products that are added to water or other liquids to make a drink (for example, coffee beans, concentrates, mixes, powders, syrups, and tea bags). (Note: Any brand name product shown in italics is included as an example and is not to be construed as an endorsement of the product.)"
+        }
+    ],
+    "rate_layers": [
+        {
+            "layer": "state",
+            "rate": 4,
+            "applies_to": "Every jurisdiction in New York State",
+            "source_id": "pub718"
+        },
+        {
+            "layer": "mctd",
+            "rate": 0.375,
+            "applies_to": "Jurisdictions marked * in Publication 718 (the Metropolitan Commuter Transportation District): \"Rates in these jurisdictions include 3/8% imposed for the benefit of the Metropolitan Commuter Transportation District.\"",
+            "source_id": "pub718"
+        }
+    ],
+    "jurisdictions": [
+        {
+            "reporting_code": "0021",
+            "name": "New York State only",
+            "name_as_printed": "New York State only",
+            "kind": "state",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "4",
+                "combined": 4,
+                "state": 4,
+                "local": 0,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "0181",
+            "name": "Albany",
+            "name_as_printed": "Albany",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "0221",
+            "name": "Allegany",
+            "name_as_printed": "Allegany",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8½",
+                "combined": 8.5,
+                "state": 4,
+                "local": 4.5,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "0321",
+            "name": "Broome",
+            "name_as_printed": "Broome",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "0481",
+            "name": "Cattaraugus",
+            "name_as_printed": "Cattaraugus – except",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": true,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "0441",
+            "name": "Olean",
+            "name_as_printed": "Olean (city)",
+            "kind": "city",
+            "county_code": "0481",
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "0431",
+            "name": "Salamanca",
+            "name_as_printed": "Salamanca (city)",
+            "kind": "city",
+            "county_code": "0481",
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "0511",
+            "name": "Cayuga",
+            "name_as_printed": "Cayuga – except",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": true,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "0561",
+            "name": "Auburn",
+            "name_as_printed": "Auburn (city)",
+            "kind": "city",
+            "county_code": "0511",
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "0651",
+            "name": "Chautauqua",
+            "name_as_printed": "Chautauqua",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "0711",
+            "name": "Chemung",
+            "name_as_printed": "Chemung",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "0861",
+            "name": "Chenango",
+            "name_as_printed": "Chenango – except",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": true,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "0831",
+            "name": "Norwich",
+            "name_as_printed": "Norwich (city)",
+            "kind": "city",
+            "county_code": "0861",
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "0921",
+            "name": "Clinton",
+            "name_as_printed": "Clinton",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "1021",
+            "name": "Columbia",
+            "name_as_printed": "Columbia",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "1131",
+            "name": "Cortland",
+            "name_as_printed": "Cortland",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "1221",
+            "name": "Delaware",
+            "name_as_printed": "Delaware",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "1311",
+            "name": "Dutchess",
+            "name_as_printed": "Dutchess",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8⅛",
+                "combined": 8.125,
+                "state": 4,
+                "local": 3.75,
+                "mctd": 0.375
+            },
+            "in_mctd": true,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "1451",
+            "name": "Erie",
+            "name_as_printed": "Erie",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8¾",
+                "combined": 8.75,
+                "state": 4,
+                "local": 4.75,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "1521",
+            "name": "Essex",
+            "name_as_printed": "Essex",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "1621",
+            "name": "Franklin",
+            "name_as_printed": "Franklin",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "1791",
+            "name": "Fulton",
+            "name_as_printed": "Fulton – except",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": true,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "1741",
+            "name": "Gloversville",
+            "name_as_printed": "Gloversville (city)",
+            "kind": "city",
+            "county_code": "1791",
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "1751",
+            "name": "Johnstown",
+            "name_as_printed": "Johnstown (city)",
+            "kind": "city",
+            "county_code": "1791",
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "1811",
+            "name": "Genesee",
+            "name_as_printed": "Genesee",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "1911",
+            "name": "Greene",
+            "name_as_printed": "Greene",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "2011",
+            "name": "Hamilton",
+            "name_as_printed": "Hamilton",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "2121",
+            "name": "Herkimer",
+            "name_as_printed": "Herkimer",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8¼",
+                "combined": 8.25,
+                "state": 4,
+                "local": 4.25,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "2221",
+            "name": "Jefferson",
+            "name_as_printed": "Jefferson",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "2321",
+            "name": "Lewis",
+            "name_as_printed": "Lewis",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "2411",
+            "name": "Livingston",
+            "name_as_printed": "Livingston",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "2511",
+            "name": "Madison",
+            "name_as_printed": "Madison – except",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": true,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "2541",
+            "name": "Oneida",
+            "name_as_printed": "Oneida (city)",
+            "kind": "city",
+            "county_code": "2511",
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "2611",
+            "name": "Monroe",
+            "name_as_printed": "Monroe",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "2781",
+            "name": "Montgomery",
+            "name_as_printed": "Montgomery",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "2811",
+            "name": "Nassau",
+            "name_as_printed": "Nassau",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8⅝",
+                "combined": 8.625,
+                "state": 4,
+                "local": 4.25,
+                "mctd": 0.375
+            },
+            "in_mctd": true,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "8081",
+            "name": "New York City",
+            "name_as_printed": "New York City",
+            "kind": "city",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8⅞",
+                "combined": 8.875,
+                "state": 4,
+                "local": 4.5,
+                "mctd": 0.375
+            },
+            "in_mctd": true,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "2911",
+            "name": "Niagara",
+            "name_as_printed": "Niagara",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "3010",
+            "name": "Oneida",
+            "name_as_printed": "Oneida – except",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": true,
+            "rate": {
+                "as_printed": "8¾",
+                "combined": 8.75,
+                "state": 4,
+                "local": 4.75,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "3015",
+            "name": "Rome",
+            "name_as_printed": "Rome (city)",
+            "kind": "city",
+            "county_code": "3010",
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8¾",
+                "combined": 8.75,
+                "state": 4,
+                "local": 4.75,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "3018",
+            "name": "Utica",
+            "name_as_printed": "Utica (city)",
+            "kind": "city",
+            "county_code": "3010",
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8¾",
+                "combined": 8.75,
+                "state": 4,
+                "local": 4.75,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "3121",
+            "name": "Onondaga",
+            "name_as_printed": "Onondaga",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "3211",
+            "name": "Ontario",
+            "name_as_printed": "Ontario",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "7½",
+                "combined": 7.5,
+                "state": 4,
+                "local": 3.5,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "3321",
+            "name": "Orange",
+            "name_as_printed": "Orange",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8⅛",
+                "combined": 8.125,
+                "state": 4,
+                "local": 3.75,
+                "mctd": 0.375
+            },
+            "in_mctd": true,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "3481",
+            "name": "Orleans",
+            "name_as_printed": "Orleans",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "3501",
+            "name": "Oswego",
+            "name_as_printed": "Oswego – except",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": true,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "3561",
+            "name": "Oswego",
+            "name_as_printed": "Oswego (city)",
+            "kind": "city",
+            "county_code": "3501",
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "3621",
+            "name": "Otsego",
+            "name_as_printed": "Otsego",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "3731",
+            "name": "Putnam",
+            "name_as_printed": "Putnam",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8⅜",
+                "combined": 8.375,
+                "state": 4,
+                "local": 4,
+                "mctd": 0.375
+            },
+            "in_mctd": true,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "3881",
+            "name": "Rensselaer",
+            "name_as_printed": "Rensselaer",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "3921",
+            "name": "Rockland",
+            "name_as_printed": "Rockland",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8⅜",
+                "combined": 8.375,
+                "state": 4,
+                "local": 4,
+                "mctd": 0.375
+            },
+            "in_mctd": true,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "4091",
+            "name": "St. Lawrence",
+            "name_as_printed": "St. Lawrence – except",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": true,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "4012",
+            "name": "Ogdensburg",
+            "name_as_printed": "Ogdensburg (city)",
+            "kind": "city",
+            "county_code": "4091",
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "4111",
+            "name": "Saratoga",
+            "name_as_printed": "Saratoga – except",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": true,
+            "rate": {
+                "as_printed": "7",
+                "combined": 7,
+                "state": 4,
+                "local": 3,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "4131",
+            "name": "Saratoga Springs",
+            "name_as_printed": "Saratoga Springs (city)",
+            "kind": "city",
+            "county_code": "4111",
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "7",
+                "combined": 7,
+                "state": 4,
+                "local": 3,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "4241",
+            "name": "Schenectady",
+            "name_as_printed": "Schenectady",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "4321",
+            "name": "Schoharie",
+            "name_as_printed": "Schoharie",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "4411",
+            "name": "Schuyler",
+            "name_as_printed": "Schuyler",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "4511",
+            "name": "Seneca",
+            "name_as_printed": "Seneca",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "4691",
+            "name": "Steuben",
+            "name_as_printed": "Steuben",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "4711",
+            "name": "Suffolk",
+            "name_as_printed": "Suffolk",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8¾",
+                "combined": 8.75,
+                "state": 4,
+                "local": 4.375,
+                "mctd": 0.375
+            },
+            "in_mctd": true,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "4821",
+            "name": "Sullivan",
+            "name_as_printed": "Sullivan",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "4921",
+            "name": "Tioga",
+            "name_as_printed": "Tioga",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "5081",
+            "name": "Tompkins",
+            "name_as_printed": "Tompkins – except",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": true,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "5021",
+            "name": "Ithaca",
+            "name_as_printed": "Ithaca (city)",
+            "kind": "city",
+            "county_code": "5081",
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "5111",
+            "name": "Ulster",
+            "name_as_printed": "Ulster",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "5281",
+            "name": "Warren",
+            "name_as_printed": "Warren – except",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": true,
+            "rate": {
+                "as_printed": "7",
+                "combined": 7,
+                "state": 4,
+                "local": 3,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "5211",
+            "name": "Glens Falls",
+            "name_as_printed": "Glens Falls (city)",
+            "kind": "city",
+            "county_code": "5281",
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "7",
+                "combined": 7,
+                "state": 4,
+                "local": 3,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "5311",
+            "name": "Washington",
+            "name_as_printed": "Washington",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "7",
+                "combined": 7,
+                "state": 4,
+                "local": 3,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "5421",
+            "name": "Wayne",
+            "name_as_printed": "Wayne",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "5581",
+            "name": "Westchester",
+            "name_as_printed": "Westchester – except",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": true,
+            "rate": {
+                "as_printed": "8⅜",
+                "combined": 8.375,
+                "state": 4,
+                "local": 4,
+                "mctd": 0.375
+            },
+            "in_mctd": true,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "5521",
+            "name": "Mount Vernon",
+            "name_as_printed": "Mount Vernon (city)",
+            "kind": "city",
+            "county_code": "5581",
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8⅜",
+                "combined": 8.375,
+                "state": 4,
+                "local": 4,
+                "mctd": 0.375
+            },
+            "in_mctd": true,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "6861",
+            "name": "New Rochelle",
+            "name_as_printed": "New Rochelle (city)",
+            "kind": "city",
+            "county_code": "5581",
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8⅜",
+                "combined": 8.375,
+                "state": 4,
+                "local": 4,
+                "mctd": 0.375
+            },
+            "in_mctd": true,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "6513",
+            "name": "White Plains",
+            "name_as_printed": "White Plains (city)",
+            "kind": "city",
+            "county_code": "5581",
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8⅜",
+                "combined": 8.375,
+                "state": 4,
+                "local": 4,
+                "mctd": 0.375
+            },
+            "in_mctd": true,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "6511",
+            "name": "Yonkers",
+            "name_as_printed": "Yonkers (city)",
+            "kind": "city",
+            "county_code": "5581",
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8⅞",
+                "combined": 8.875,
+                "state": 4,
+                "local": 4.5,
+                "mctd": 0.375
+            },
+            "in_mctd": true,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "5621",
+            "name": "Wyoming",
+            "name_as_printed": "Wyoming",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        },
+        {
+            "reporting_code": "5721",
+            "name": "Yates",
+            "name_as_printed": "Yates",
+            "kind": "county",
+            "county_code": null,
+            "has_city_exceptions": false,
+            "rate": {
+                "as_printed": "8",
+                "combined": 8,
+                "state": 4,
+                "local": 4,
+                "mctd": 0
+            },
+            "in_mctd": false,
+            "source_id": "pub718"
+        }
+    ],
+    "aliases": [
+        {
+            "alias": "Bronx",
+            "origin": "Publication 718",
+            "reporting_code": "8081"
+        },
+        {
+            "alias": "Brooklyn",
+            "origin": "Publication 718",
+            "reporting_code": "8081"
+        },
+        {
+            "alias": "Kings (Brooklyn)",
+            "origin": "Publication 718",
+            "reporting_code": "8081"
+        },
+        {
+            "alias": "Manhattan",
+            "origin": "Publication 718",
+            "reporting_code": "8081"
+        },
+        {
+            "alias": "New York (Manhattan)",
+            "origin": "Publication 718",
+            "reporting_code": "8081"
+        },
+        {
+            "alias": "Queens",
+            "origin": "Publication 718",
+            "reporting_code": "8081"
+        },
+        {
+            "alias": "Richmond (Staten Island)",
+            "origin": "Publication 718",
+            "reporting_code": "8081"
+        },
+        {
+            "alias": "Staten Island",
+            "origin": "Publication 718",
+            "reporting_code": "8081"
+        },
+        {
+            "alias": "Saint Lawrence",
+            "origin": "spelling variant",
+            "reporting_code": "4091"
+        },
+        {
+            "alias": "NYC",
+            "origin": "spelling variant",
+            "reporting_code": "8081"
+        }
+    ],
+    "beverage_rules": [
+        {
+            "rule_id": 1,
+            "category": "Fruit drinks with less than 70% fruit juice",
+            "taxable": true,
+            "conditions": "Less than 70% natural fruit juice, carbonated or not",
+            "search_terms": [
+                "fruit drink",
+                "juice",
+                "juice drink",
+                "lemonade",
+                "cranberry juice cocktail"
+            ],
+            "source_sentence": "fruit drinks, whether or not carbonated, that contain less than 70% natural fruit juice (for example, lemonade and cranberry juice cocktail);",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 2,
+            "category": "Alcoholic beverages",
+            "taxable": true,
+            "conditions": null,
+            "search_terms": [
+                "alcoholic beverage",
+                "beer",
+                "cocktail",
+                "hard cider",
+                "hard lemonade",
+                "liquor",
+                "liqueur",
+                "mixed drink",
+                "spirits",
+                "wine"
+            ],
+            "source_sentence": "alcoholic beverages (for example, beer, cocktails, hard cider, hard lemonade, liquor, liqueur, mixed drinks, spirits, and wine);",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 3,
+            "category": "Nonalcoholic beer, spirits, and wine",
+            "taxable": true,
+            "conditions": "Less than 0.5% alcohol, but not alcohol-free",
+            "search_terms": [
+                "nonalcoholic beer",
+                "non-alcoholic beer",
+                "nonalcoholic wine",
+                "non-alcoholic wine",
+                "nonalcoholic spirits",
+                "beer",
+                "wine"
+            ],
+            "source_sentence": "nonalcoholic beer, spirits, and wine (containing less than 0.5% alcohol, but not alcohol free);",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 4,
+            "category": "Bottled water",
+            "taxable": true,
+            "conditions": "Includes flavored and vitamin waters",
+            "search_terms": [
+                "bottled water",
+                "water",
+                "flavored water",
+                "vitamin water"
+            ],
+            "source_sentence": "bottled water, including flavored and vitamin waters;",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 5,
+            "category": "Carbonated drinks",
+            "taxable": true,
+            "conditions": "Carbonated, including carbonated 70%-100% natural fruit juice",
+            "search_terms": [
+                "carbonated drink",
+                "soda",
+                "cola",
+                "flavored soda",
+                "root beer",
+                "ginger ale",
+                "sparkling apple cider",
+                "alcohol free beer",
+                "alcohol-free beer",
+                "juice"
+            ],
+            "source_sentence": "carbonated drinks, including carbonated 70%-100% natural fruit juice (for example, sparkling apple cider, colas, flavored sodas, root beer, ginger ale, and alcohol free beer);",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 6,
+            "category": "Flavored drinks",
+            "taxable": true,
+            "conditions": "Not a drink that qualifies as a dietary or health supplement",
+            "search_terms": [
+                "flavored drink",
+                "chocolate drink",
+                "strawberry drink",
+                "vanilla drink",
+                "yoo-hoo"
+            ],
+            "source_sentence": "flavored drinks (for example, chocolate and strawberry Yoo-hoo®, and vanilla drinks), but not including drinks that qualify as dietary or health supplements;",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 7,
+            "category": "Cocktail and drink mixes",
+            "taxable": true,
+            "conditions": null,
+            "search_terms": [
+                "cocktail mix",
+                "drink mix"
+            ],
+            "source_sentence": "cocktail mixes and other drink mixes;",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 8,
+            "category": "Energy and sport drinks",
+            "taxable": true,
+            "conditions": null,
+            "search_terms": [
+                "energy drink",
+                "sport drink",
+                "sports drink"
+            ],
+            "source_sentence": "energy and sport drinks;",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 9,
+            "category": "Coffee or tea served in a cup",
+            "taxable": true,
+            "conditions": "Hot or cold, sold and served in a cup or other container, with or without a lid",
+            "search_terms": [
+                "coffee",
+                "tea",
+                "iced coffee",
+                "iced tea",
+                "hot coffee",
+                "hot tea"
+            ],
+            "source_sentence": "hot and cold coffee or tea sold and served in a cup or other container, with or without a lid;",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 10,
+            "category": "Beverages consumed on the premises",
+            "taxable": true,
+            "conditions": "Intended to be consumed where sold (for example, at a food store's snack bar)",
+            "search_terms": [],
+            "source_sentence": "beverages that are intended to be consumed on the premises where they are sold (for example, at a snack bar area in a food store); and",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 11,
+            "category": "Hot chocolate",
+            "taxable": true,
+            "conditions": null,
+            "search_terms": [
+                "hot chocolate"
+            ],
+            "source_sentence": "hot chocolate.",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 12,
+            "category": "Dairy products",
+            "taxable": false,
+            "conditions": null,
+            "search_terms": [
+                "dairy",
+                "milk",
+                "chocolate milk",
+                "yogurt drink"
+            ],
+            "source_sentence": "dairy products (for example, milk, chocolate milk, yogurt drinks, etc.);",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 13,
+            "category": "Fruit juice, 70%-100%, not carbonated",
+            "taxable": false,
+            "conditions": "70%-100% natural fruit juice, not carbonated",
+            "search_terms": [
+                "fruit juice",
+                "juice",
+                "frozen juice concentrate"
+            ],
+            "source_sentence": "70%-100% non-carbonated natural fruit juice (including boxes, cartons, jugs, bottles, or frozen concentrate);",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 14,
+            "category": "Vegetable juice",
+            "taxable": false,
+            "conditions": null,
+            "search_terms": [
+                "vegetable juice"
+            ],
+            "source_sentence": "vegetable juice (including cans, bottles, or cartons);",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 15,
+            "category": "Unheated coffee products",
+            "taxable": false,
+            "conditions": "Not heated: beans, grounds, instant, or coffee sold in bottles or cans",
+            "search_terms": [
+                "coffee",
+                "coffee beans",
+                "ground coffee",
+                "instant coffee",
+                "decaf coffee",
+                "bottled coffee",
+                "canned coffee"
+            ],
+            "source_sentence": "unheated coffee products (caffeinated, decaffeinated, beans, grounds, instant, flavored, and specialty coffees sold in bottles or cans);",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 16,
+            "category": "Unheated tea and tea products",
+            "taxable": false,
+            "conditions": "Not heated: bags, powder, mixes, loose leaves, or tea sold in bottles or cans",
+            "search_terms": [
+                "tea",
+                "tea bags",
+                "herbal tea",
+                "iced tea",
+                "instant tea",
+                "loose tea",
+                "bottled tea"
+            ],
+            "source_sentence": "unheated tea and tea products (caffeinated, decaffeinated, bagged, powdered, concentrated liquid mixes sold in canisters or envelopes, flavored, herbal, iced, instant, loose, or leaves, and specialty teas sold in bottles or cans);",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 17,
+            "category": "Nondairy coffee creamers",
+            "taxable": false,
+            "conditions": null,
+            "search_terms": [
+                "coffee creamer",
+                "creamer",
+                "nondairy creamer"
+            ],
+            "source_sentence": "liquid or dry nondairy coffee creamers sold in bottles, canisters, or packets;",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 18,
+            "category": "Chocolate and cocoa powders and syrups",
+            "taxable": false,
+            "conditions": "Powders in boxes, envelopes, or jars; syrups in squeeze bottles or cans",
+            "search_terms": [
+                "cocoa powder",
+                "chocolate powder",
+                "chocolate syrup",
+                "cocoa"
+            ],
+            "source_sentence": "chocolate/cocoa powders sold in boxes, envelopes, or jars, and syrups sold in squeeze bottles or cans;",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 19,
+            "category": "Alcohol-free wine",
+            "taxable": false,
+            "conditions": "Zero percent alcohol",
+            "search_terms": [
+                "alcohol-free wine",
+                "alcohol free wine",
+                "wine"
+            ],
+            "source_sentence": "alcohol-free wine (zero percent alcohol);",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 20,
+            "category": "Baby formula",
+            "taxable": false,
+            "conditions": null,
+            "search_terms": [
+                "baby formula",
+                "infant formula"
+            ],
+            "source_sentence": "baby formula; and",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 21,
+            "category": "Soy milk",
+            "taxable": false,
+            "conditions": null,
+            "search_terms": [
+                "soy milk"
+            ],
+            "source_sentence": "soy milk sold in cans, bottles, or cartons.",
+            "source_id": "tb-st-65"
+        }
+    ],
+    "default_rule": {
+        "rule_id": 0,
+        "category": "Beverages not listed in the bulletin",
+        "taxable": true,
+        "conditions": "Applies only when no listed rule matches the product",
+        "source_sentence": "Most beverages sold by food stores, beverage centers, and similar establishments are subject to sales tax. This bulletin explains which beverages are taxable and which are exempt when sold for human consumption off the premises. Additional resources relating to sales of food and beverages in other circumstances (e.g., sales by restaurants, sales from vending machines, or sales of candy or sandwiches) are listed at the end of this bulletin.",
+        "source_id": "tb-st-65"
+    },
+    "purchase_rules": [
+        {
+            "rule_id": 1,
+            "topic": "Bottle deposits",
+            "certificate_form": null,
+            "effect": "Never taxed",
+            "source_sentence": "Bottle deposits are not subject to sales tax.",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 2,
+            "topic": "Exempt purchasers",
+            "certificate_form": "ST-119.1",
+            "effect": "Not taxed when an exempt organization gives the seller Form ST-119.1",
+            "source_sentence": "Sales of beverages are not taxable if the purchaser is an exempt organization that gives the seller a properly completed Form ST-119.1, Exempt Organization Exempt Purchase Certificate.",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 3,
+            "topic": "Purchases for resale",
+            "certificate_form": "ST-120",
+            "effect": "Not taxed when the buyer gives Form ST-120 and will resell the beverage; tax is collected on the resale",
+            "source_sentence": "Taxable beverages may be purchased for resale without payment of tax provided the purchaser gives the seller a properly completed Form ST-120, Resale Certificate. The purchaser will collect tax when the beverage is resold at retail. If a purchaser does pay sales tax on a purchase, it may later take a credit on its sales tax return. See Tax Bulletin Sales Tax Credits (TB-ST-810).",
+            "source_id": "tb-st-65"
+        },
+        {
+            "rule_id": 4,
+            "topic": "Purchases for resale",
+            "certificate_form": null,
+            "effect": "An exempt beverage stays untaxed when bought, even if it is later resold in a taxable way (e.g. in a restaurant meal)",
+            "source_sentence": "An exempt beverage may be purchased without payment of tax even if the purchaser will later resell it in a taxable manner. For example, a restaurant may purchase exempt beverages without tax at a food store and resell the beverages as part of a taxable meal, without giving the seller a resale or other exemption certificate. However, the restaurant must collect tax when it sells the beverage at the restaurant.",
+            "source_id": "tb-st-65"
+        }
+    ]
+}
