@@ -41,3 +41,4 @@ choices behind the pipeline and the design.
 | D31 | 18 | Index `lower(name)` and `lower(alias)` (the alias one unique) | No indexes; plain indexes on `name` | Lookups compare lowercase names; a unique `lower(alias)` also stops "brooklyn" and "Brooklyn" both being added |
 | D32 | 19 | `load.py` sends rates to psycopg as strings (`"8.375"`) | Send the Python numbers | PostgreSQL then parses them straight into `numeric`, with no float conversion in between |
 | D33 | 19 | `mctd_member` and `rate_notation` rows are derived during the load, from the JSON's per-place `in_mctd` and printed rate | Separate keys in the JSON | The JSON stays easy to read row by row; the database stores each fact once |
+| D34 | 20 | `verify.sql` prints each check beside its expected value, then raises an exception in a `DO` block if any failed | Print only | People can read the results, and `rebuild.sh` stops when something is wrong |

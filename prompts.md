@@ -74,10 +74,10 @@ README and say Python 3.11+ is required
 [x]72. Read requirements.md and execute step 19.2 and mark complete when done
 [x]73. Read requirements.md and execute step 19.3 and mark complete when done
 [x]74. Read requirements.md and execute step 19.4 and mark complete when done
-[ ]75. Read requirements.md and execute step 20.1 and mark complete when done
-[ ]76. Read requirements.md and execute step 20.2 and mark complete when done
-[ ]77. Read requirements.md and execute step 20.3 and mark complete when done
-[ ]78. Read requirements.md and execute step 20.4 and mark complete when done
+[x]75. Read requirements.md and execute step 20.1 and mark complete when done
+[x]76. Read requirements.md and execute step 20.2 and mark complete when done
+[x]77. Read requirements.md and execute step 20.3 and mark complete when done
+[x]78. Read requirements.md and execute step 20.4 and mark complete when done
 [ ]79. Read requirements.md and execute step 21.1 and mark complete when done
 [ ]80. Read requirements.md and execute step 21.2 and mark complete when done
 [ ]81. Read requirements.md and execute step 21.3 and mark complete when done

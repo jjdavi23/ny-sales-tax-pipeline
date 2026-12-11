@@ -210,10 +210,10 @@ Every design choice, with the alternatives and why, is logged in [`docs/decision
   19.4 [x] - Check: after running `schema.sql` and then `load.py`, the counts match the JSON
 
 - [ ] **Step 20 — Verify the database (books Part 8)**
-  20.1 [ ] - Write `store/verify.sql`: run `ANALYZE`, then print each table's row count; screenshot the counts
-  20.2 [ ] - Spot-check the encoding: Yonkers' printed rate displays as `8⅞` (like the books project's accented-title check)
-  20.3 [ ] - Spot-check NULLs: `county_code IS NULL` only for the state, the counties, and New York City, and no field contains the text `'NULL'`
-  20.4 [ ] - Check: `\d` on each table still matches the design in `docs/schema.md` and the ER diagram
+  20.1 [x] - Write `store/verify.sql`: run `ANALYZE`, then print each table's row count; screenshot the counts
+  20.2 [x] - Spot-check the encoding: Yonkers' printed rate displays as `8⅞` (like the books project's accented-title check)
+  20.3 [x] - Spot-check NULLs: `county_code IS NULL` only for the state, the counties, and New York City, and no field contains the text `'NULL'`
+  20.4 [x] - Check: `\d` on each table still matches the design in `docs/schema.md` and the ER diagram
 
 - [ ] **Step 21 — Sample queries**
   21.1 [ ] - Write `store/queries.sql`: (1) a jurisdiction's rate by name (Yonkers); (2) a borough through its alias (Brooklyn → New York City); (3) cities whose rate differs from their county's (a self-join, which should return only Yonkers); (4) the MCTD jurisdictions with their state, local, and MCTD parts; (5) how many jurisdictions have each rate (`GROUP BY`); (6) whether a product is taxable (lemonade vs. milk); (7) the full lookup, the tax rate on a product in a jurisdiction (`CASE` for exempt products, and `LEFT JOIN` + `COALESCE` for the default rule)
