@@ -23,6 +23,14 @@ sales tax on a food or beverage product in any New York jurisdiction, and see wh
 - [ ] An API or MCP tool lets you query the tax rate and exemption data
   - [ ] **Bonus:** retrieving a product's tax rate takes under 500 milliseconds
 
+From our use model ([`docs/use-model.md`](docs/use-model.md)):
+
+- [ ] You type a product close to the bulletin's terms ("lemonade", "beer", "milk") and a county, city, or NYC borough, and get the combined rate with its state, local, and MCTD parts
+- [ ] Exempt products return 0% and "exempt", with the bulletin sentence that makes them exempt
+- [ ] Jurisdiction names match case-insensitively and partially; NYC boroughs and spelling variants ("Saint Lawrence") resolve through aliases; a name that matches more than one place (Oneida, Oswego, New York) returns every match with its reporting code
+- [ ] A product that isn't listed gets the bulletin's default ("most beverages … are subject to sales tax"), labeled as the default; brand names, ZIP codes, non-beverage food, and past rates are out of scope
+- [ ] Every answer cites its source edition (Publication 718 (2/25), Tax Bulletin ST-65)
+
 ## Data sources
 
 | Source | Format | Provides |
@@ -166,7 +174,7 @@ Same rules as Week 1: one prompt per step, log it in `prompts.md`, commit and pu
   14.3 [x] - Check: each of us connects with `psql` using our own login (on campus or through the VPN), and `connect()` from `store/connect.py` opens and closes a connection; screenshot `\l` and `\dn+`
 
 - [ ] **Step 15 — Design the JSON and the tables, before any code (books Part 5; lectures Nov 9–30)**
-  15.1 [ ] - Write the use model and requirements first, as must/should lists (Nov 9): the user types a product name close to the bulletin's terms (e.g. "beer", "lemonade", "milk") and a jurisdiction name (county, city, or NYC borough) and gets the combined rate, its state/local/MCTD parts, and whether the product is exempt (Dec 2). Decide what happens when nothing matches (the bulletin's "most beverages are taxable" default, clearly labeled as the default), how names are matched ("Saint Lawrence" → "St. Lawrence", boroughs → New York City), and that brand names ("Miller Lite") are out of scope. Add the result to the acceptance criteria at the top of this file
+  15.1 [x] - Write the use model and requirements first, as must/should lists (Nov 9): the user types a product name close to the bulletin's terms (e.g. "beer", "lemonade", "milk") and a jurisdiction name (county, city, or NYC borough) and gets the combined rate, its state/local/MCTD parts, and whether the product is exempt (Dec 2). Decide what happens when nothing matches (the bulletin's "most beverages are taxable" default, clearly labeled as the default), how names are matched ("Saint Lawrence" → "St. Lawrence", boroughs → New York City), and that brand names ("Miller Lite") are out of scope. Add the result to the acceptance criteria at the top of this file
   15.2 [ ] - Write `docs/schema.md`, our documented schema: the structure of `data/processed/ny_sales_tax.json`, with one example object of each kind (nested dicts and lists, like class `json_play.py`), and every field's name, type, whether it's required, and meaning. Planned top-level keys: `sources`; `jurisdictions` (the combined rate split into state, local, and MCTD parts, plus the rate as printed); `aliases` (the 8 "see New York City" rows plus our spelling variants from 15.1); `beverage_rules` (taxable or not, conditions, example products, search terms, and the exact source sentence); `purchase_rules`; and `default_rule`
   15.3 [ ] - Record every interpretation decision and edge case: fractions to decimals (`8⅜` → 8.375); layered ("tiered") rates (state 4% + local + MCTD ⅜%, from the PDF's footnote); the 12 "– except" counties and their cities (only Yonkers has a different rate); same names for different places (Oneida, Oswego, New York), so the reporting code identifies a jurisdiction, not its name; the 8 "see New York City" rows become aliases; beverage thresholds (juice %, carbonated or not, alcohol %, heated or served in a cup, consumed on the premises); the default rule for beverages that aren't listed; and buyer-based exemptions
   15.4 [ ] - Add the tables to `docs/schema.md`: each table's primary key, foreign keys, types, NULL rules, and CHECK constraints, and why. Planned tables: `source`; `jurisdiction` (PK `reporting_code`; a city's `county_code` references its county, a foreign key to the same table); `jurisdiction_alias`; `beverage_rule`; `beverage_product` (example products and search terms → their rule); and `purchase_rule`
