@@ -204,10 +204,10 @@ Every design choice, with the alternatives and why, is logged in [`docs/decision
   18.4 [x] - Check: `\d` on each table shows the keys, types, and indexes from step 15, and `\dp` shows the grants; screenshot `\dp`
 
 - [ ] **Step 19 — Load the JSON (`store/load.py`, psycopg 3)**
-  19.1 [ ] - Write `store/load.py`: `json.load` the file, then use `with connect() as conn:` and `with conn.cursor() as cur:` to insert each row with `cur.execute(sql, params)` and `%s` placeholders, never by joining strings into SQL (the "BAD!!!!" example from class). At about 150 rows, plain INSERTs are fine, unlike HW2's 34,620
-  19.2 [ ] - Insert parents first: sources → the state and counties → cities → aliases → beverage rules → beverage products → purchase rules
-  19.3 [ ] - Before committing, compare each table's `count(*)` with the JSON and raise `ValueError` if any differ, then call `conn.commit()`. `connect()` never commits ("commit, or it never happened"), and any error before the commit closes the connection and rolls everything back, so the load is all-or-nothing, like `load.sql` with `ON_ERROR_STOP`
-  19.4 [ ] - Check: after running `schema.sql` and then `load.py`, the counts match the JSON
+  19.1 [x] - Write `store/load.py`: `json.load` the file, then use `with connect() as conn:` and `with conn.cursor() as cur:` to insert each row with `cur.execute(sql, params)` and `%s` placeholders, never by joining strings into SQL (the "BAD!!!!" example from class). At about 150 rows, plain INSERTs are fine, unlike HW2's 34,620
+  19.2 [x] - Insert parents first: sources → the state and counties → cities → aliases → beverage rules → beverage products → purchase rules
+  19.3 [x] - Before committing, compare each table's `count(*)` with the JSON and raise `ValueError` if any differ, then call `conn.commit()`. `connect()` never commits ("commit, or it never happened"), and any error before the commit closes the connection and rolls everything back, so the load is all-or-nothing, like `load.sql` with `ON_ERROR_STOP`
+  19.4 [x] - Check: after running `schema.sql` and then `load.py`, the counts match the JSON
 
 - [ ] **Step 20 — Verify the database (books Part 8)**
   20.1 [ ] - Write `store/verify.sql`: run `ANALYZE`, then print each table's row count; screenshot the counts

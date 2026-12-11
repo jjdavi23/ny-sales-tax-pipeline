@@ -39,3 +39,5 @@ choices behind the pipeline and the design.
 | D29 | 18 | `schema.sql` drops and recreates every table, so running it always starts from empty | `CREATE TABLE IF NOT EXISTS` and deleting rows | A rebuild should give the same result every time, like the books project |
 | D30 | 18 | Grant `SELECT` (only) to teammates and `ehar`, on the view as well as the tables, at the end of `schema.sql` | Grant once by hand | Dropping a table throws its grants away, so they have to be re-granted on every rebuild |
 | D31 | 18 | Index `lower(name)` and `lower(alias)` (the alias one unique) | No indexes; plain indexes on `name` | Lookups compare lowercase names; a unique `lower(alias)` also stops "brooklyn" and "Brooklyn" both being added |
+| D32 | 19 | `load.py` sends rates to psycopg as strings (`"8.375"`) | Send the Python numbers | PostgreSQL then parses them straight into `numeric`, with no float conversion in between |
+| D33 | 19 | `mctd_member` and `rate_notation` rows are derived during the load, from the JSON's per-place `in_mctd` and printed rate | Separate keys in the JSON | The JSON stays easy to read row by row; the database stores each fact once |
