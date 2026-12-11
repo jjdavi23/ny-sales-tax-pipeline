@@ -84,7 +84,7 @@ The "except" / merged-cell pattern (a county or group cell spans multiple printe
 ### Shell checks (Step 8.1)
 
 - `file data/extracted/beverages.csv` → recognized as CSV text.
-- `wc -l` reports **26** lines, which *does* match the expected 25 data rows + 1 header exactly — unlike the Pub 718 CSV, none of this file's fields contain embedded newlines, so there's no quoting-related overcount here.
+- `wc -l` reports **28** lines, which *does* match the expected 27 data rows + 1 header exactly (25 when this check was first run; Step 11.2 added the bulletin's two Introduction paragraphs as rule rows) — unlike the Pub 718 CSV, none of this file's fields contain embedded newlines, so there's no quoting-related overcount here.
 - `head` confirms the header row and the first few "Taxable" product rows read correctly, including the `<em>Yoo-hoo</em>` brand-name example merging cleanly into its sentence.
 
 ### Completeness and spot-check (Step 8.2)

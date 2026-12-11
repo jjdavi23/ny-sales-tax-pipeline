@@ -28,8 +28,8 @@ What the finished project has to do. The full spec — including the learning ob
 - [ ] A web front end where you can look up the sales tax rate for a food or beverage product in any New York jurisdiction
   - Bonus: no front end at all — query the API/MCP directly through Claude
 - [ ] It tells you when a product is tax-exempt
-- [ ] The tax law data is interpreted and stored in a documented JSON format
-- [ ] The data is stored in a database
+- [x] The tax law data is interpreted and stored in a documented JSON format ([`docs/schema.md`](docs/schema.md))
+- [x] The data is stored in a database ([`docs/database.md`](docs/database.md))
 - [ ] An API or MCP tool can query tax rates and exemptions
   - Bonus: a rate lookup takes under 500 ms
 
@@ -75,25 +75,33 @@ Data accuracy is checked against the source documents, so record which edition o
 ├── requirements.md    the full project spec
 ├── prompts.md         every AI prompt we used, and what we did with the result
 ├── .env.example       template for local settings — copy it to .env
+├── rebuild.sh         rebuild the whole database from data/raw/ in one command
 ├── docs/
-│   └── source.md      Stage 1: source evaluation
+│   ├── source.md        Stage 1: source evaluation
+│   ├── extraction.md    Stage 2: how we extracted and checked the data
+│   ├── use-model.md     what users type and get back; must/should requirements
+│   ├── schema.md        Stage 3: the JSON, our interpretation decisions, the tables, the ER diagram
+│   ├── normalization.md functional dependencies, BCNF and 4NF analysis
+│   ├── database.md      Stage 4: environment, access, loading, verification, rebuilding
+│   └── decisions.md     every design choice, the alternatives, and why
 ├── data/
-│   ├── raw/           the original PDF and HTML, exactly as downloaded
-│   └── processed/     the JSON our transform step produces
-├── extract/           Stage 2 scripts
-├── transform/         Stage 3 — JSON schema and transform scripts
-├── store/             Stage 4 — database schema and load scripts
-└── serve/             Stage 5 — API / MCP server and front end
+│   ├── raw/           the original PDF and HTML, exactly as downloaded (+ MANIFEST.md)
+│   ├── extracted/     the raw CSVs from Stage 2
+│   └── processed/     ny_sales_tax.json, from Stage 3
+├── extract/           Stage 2: download.py, extract_*.py, run_all.sh
+├── transform/         Stage 3: transform.py, check_json.py
+├── store/             Stage 4: connect.py, schema.sql, load.py, verify.sql, queries.sql, lookup.py
+└── serve/             Stage 5: the FastAPI app (Week 3)
 ```
 
 ## Tech stack
 
-To be decided as a team, and recorded here once chosen:
+We use what CS345 covered for everything (see [`docs/decisions.md`](docs/decisions.md), D1–D3):
 
-- Language:
-- Database:
-- API / MCP framework:
-- Front end:
+- **Language:** Python 3.11+ (pandas, pdfplumber, Beautiful Soup, psycopg 3)
+- **Database:** PostgreSQL — on hopper01 for Week 2, then Cloud SQL for Week 3
+- **API:** FastAPI with uvicorn, on a Google Compute Engine VM (Week 3)
+- **Front end:** raw JSON in the browser, which the professor said is enough; no MCP or GraphQL
 
 ## Getting started
 
@@ -105,13 +113,41 @@ cd ny-sales-tax-pipeline
 cp .env.example .env     # then fill in your own values; .env is never committed
 ```
 
-Setup steps for each stage will be added as they are built.
+Then create the virtual environment and install the packages:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt          # Windows (Git Bash): .venv/Scripts/pip
+```
+
+## Set up the database
+
+1. **Get access.** The database is `joe_jacobi_seb_ny` on `hopper01.hpc.stlawu.edu`
+   (on campus or through the VPN). The owner grants teammates access; see
+   [`docs/database.md`](docs/database.md#database-and-access).
+2. **Fill in `.env`** with your own login (never commit it):
+   `DATABASE_URL="postgresql://USERNAME:PASSWORD@hopper01.hpc.stlawu.edu:5432/joe_jacobi_seb_ny"`.
+   Every script reads it through `store/connect.py`.
+3. **Install `psql`** if you don't have it (it comes with PostgreSQL; on Windows the
+   installer can install just the command-line tools).
+4. **Rebuild** (owner only, since it drops and recreates the tables):
+
+   ```bash
+   ./rebuild.sh
+   ```
+
+   It extracts, transforms, checks the JSON, creates the tables, loads them, and
+   verifies the result, stopping at the first error. It takes about 5–7 seconds.
+5. **Try it:**
+
+   ```bash
+   psql "$DATABASE_URL" -f store/queries.sql     # sample queries
+   .venv/bin/python store/lookup.py              # the lookup the API will use
+   ```
 
 ## Rerun the extraction
 
 ```bash
-python3 -m venv .venv                       # once, if .venv doesn't exist yet
-.venv/bin/pip install -r requirements.txt
 extract/run_all.sh
 ```
 

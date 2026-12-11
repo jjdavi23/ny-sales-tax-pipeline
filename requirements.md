@@ -18,8 +18,8 @@ sales tax on a food or beverage product in any New York jurisdiction, and see wh
 - [ ] A front-end web application where you can look up the sales tax rate for a food or beverage product in any New York jurisdiction
   - [ ] **Bonus:** no front end at all — Claude runs the query against our API/MCP
 - [ ] It tells you when a product is tax-exempt (sales tax doesn't apply)
-- [ ] We interpret the tax law and choose an appropriate JSON format to store it in
-- [ ] The data is stored in a database of our choice
+- [x] We interpret the tax law and choose an appropriate JSON format to store it in
+- [x] The data is stored in a database of our choice
 - [ ] An API or MCP tool lets you query the tax rate and exemption data
   - [ ] **Bonus:** retrieving a product's tax rate takes under 500 milliseconds
 
@@ -227,9 +227,9 @@ Every design choice, with the alternatives and why, is logged in [`docs/decision
   22.3 [x] - Check: drop everything, run `./rebuild.sh`, confirm the counts are identical, and time it ("we can rebuild the whole database in N seconds")
 
 - [ ] **Step 23 — Document it (books Part 10)**
-  23.1 [ ] - Write `docs/database.md`, our import-process document, using the books outline: overview, environment (server, PostgreSQL version, Python version), database and access (who has which privileges, and how they were granted), schema, transform decisions, loading (commands and order), verification (counts and spot checks), and how to rebuild
-  23.2 [ ] - Add an "Issues we ran into" section: every error we hit and how we fixed it
-  23.3 [ ] - README: add a "Set up the database" section (`.env`, `store/connect.py`, `./rebuild.sh`), update the repository layout, and tick the JSON and database items in the requirements checklist
+  23.1 [x] - Write `docs/database.md`, our import-process document, using the books outline: overview, environment (server, PostgreSQL version, Python version), database and access (who has which privileges, and how they were granted), schema, transform decisions, loading (commands and order), verification (counts and spot checks), and how to rebuild
+  23.2 [x] - Add an "Issues we ran into" section: every error we hit and how we fixed it
+  23.3 [x] - README: add a "Set up the database" section (`.env`, `store/connect.py`, `./rebuild.sh`), update the repository layout, and tick the JSON and database items in the requirements checklist
 
 ### Week 3 plan — Stage 5 and the presentation (due final-exam day)
 
