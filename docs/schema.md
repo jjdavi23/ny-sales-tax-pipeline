@@ -291,76 +291,71 @@ place or its county is in `mctd_member`) = `combined_rate`, joined to `rate_nota
 
 ```mermaid
 erDiagram
-    source ||--o{ rate_layer : "defines"
-    source ||--o{ jurisdiction : "lists"
-    source ||--o{ beverage_rule : "states"
-    source ||--o{ purchase_rule : "states"
-    jurisdiction |o--o{ jurisdiction : "county contains city"
-    jurisdiction ||--o{ jurisdiction_alias : "also called"
-    jurisdiction ||--o| mctd_member : "is in the MCTD"
-    beverage_rule ||--o{ beverage_term : "searched by"
-    rate_notation |o..o{ jurisdiction : "printed form of combined rate (via view)"
-
-    source {
-        varchar source_id PK
-        varchar title
-        varchar url
-        varchar edition
-        date effective_date
-        char sha256
-    }
-    rate_layer {
-        varchar layer PK
-        numeric rate
-        varchar source_id FK
-    }
-    rate_notation {
-        numeric rate PK
-        varchar as_printed UK
-    }
-    jurisdiction {
-        varchar reporting_code PK
-        varchar name
-        varchar kind
-        varchar county_code FK
-        numeric local_rate
-        varchar source_id FK
-    }
-    mctd_member {
-        varchar reporting_code PK, FK
-    }
-    jurisdiction_alias {
-        varchar alias PK
-        varchar reporting_code FK
-        varchar origin
-    }
-    beverage_rule {
-        smallint rule_id PK
-        varchar category UK
-        boolean taxable
-        text conditions
-        boolean is_default
-        text source_sentence
-        varchar source_id FK
-    }
-    beverage_term {
-        varchar term PK
-        smallint rule_id PK, FK
-    }
-    purchase_rule {
-        smallint rule_id PK
-        varchar topic
-        varchar certificate_form
-        text effect
-        text source_sentence
-        varchar source_id FK
-    }
+  SOURCE ||..o{ RATE_LAYER : defines
+  SOURCE ||..o{ JURISDICTION : lists
+  SOURCE ||..o{ BEVERAGE_RULE : states
+  SOURCE ||..o{ PURCHASE_RULE : states
+  JURISDICTION |o..o{ JURISDICTION : "county has cities"
+  JURISDICTION ||--o| MCTD_MEMBER : "in MCTD"
+  JURISDICTION ||..o{ JURISDICTION_ALIAS : "known as"
+  BEVERAGE_RULE ||--o{ BEVERAGE_TERM : "searched by"
+  SOURCE {
+    varchar source_id PK
+    varchar title
+    varchar url UK
+    varchar edition
+    date downloaded_on
+    char sha256 UK
+  }
+  RATE_LAYER {
+    varchar layer PK "state or mctd"
+    numeric rate
+    varchar source_id FK
+  }
+  RATE_NOTATION {
+    numeric rate PK
+    varchar as_printed UK
+  }
+  JURISDICTION {
+    varchar reporting_code PK
+    varchar name
+    varchar kind "state, county, city"
+    varchar county_code FK "NULL unless city"
+    numeric local_rate
+    varchar source_id FK
+  }
+  MCTD_MEMBER {
+    varchar reporting_code PK, FK
+  }
+  JURISDICTION_ALIAS {
+    varchar alias PK
+    varchar reporting_code FK
+    varchar origin
+  }
+  BEVERAGE_RULE {
+    smallint rule_id PK
+    varchar category UK
+    boolean taxable
+    text conditions
+    boolean is_default
+    text source_sentence
+    varchar source_id FK
+  }
+  BEVERAGE_TERM {
+    varchar term PK
+    smallint rule_id PK, FK
+  }
+  PURCHASE_RULE {
+    smallint rule_id PK
+    varchar topic
+    varchar certificate_form
+    text effect
+    text source_sentence
+    varchar source_id FK
+  }
 ```
 
-`beverage_term` → `beverage_rule` and `mctd_member` → `jurisdiction` are **identifying**
-relationships (the parent's key is part of the child's key); the others are non-identifying. The dotted `rate_notation` line
-isn't a foreign key: the view matches a jurisdiction's computed combined rate to its
-printed form.
+Solid lines are identifying relationships (the child's key includes the parent's key); dashed lines are non-identifying. `RATE_NOTATION` has no foreign key: the `jurisdiction_rate` view matches it to rates by value.
 
 The class version of this diagram, drawn in Visual Paradigm, goes in
 `docs/er-diagram.vpp` / `docs/er-diagram.png` (Step 15.6).
