@@ -246,11 +246,11 @@ professor (Nov 30), we skip MCP and GraphQL, and "minimal rendering" means raw J
   24.4 [x] - Run it with `uvicorn serve.app:app --reload` (class used `uvicorn hello:app ...`), and open each URL in the browser to see the raw JSON (our rendering)
   24.5 [x] - Check: `curl` every endpoint (as in `new_supplier.py`), including a no-match product (default rule), a no-match jurisdiction (404), an alias (Brooklyn), a spelling variant (Saint Lawrence), and an exempt product (milk → 0%)
 
-- [ ] **Step 25 — Verify the API**
-  25.1 [ ] - Write `serve/check_api.sh`: `curl` the 7 answers from `store/queries.sql` through the API and compare them to what psql returned; any difference is a bug
-  25.2 [ ] - Time each request with `curl -w "%{time_total}\n"` and record whether we meet the under-500 ms bonus
-  25.3 [ ] - Try a SQL injection input from class (`':--`) on every parameter, and confirm it's treated as plain text because of the `%s` parameters
-  25.4 [ ] - Check: every answer matches the PDF or the bulletin, and every response is valid JSON
+- [x] **Step 25 — Verify the API**
+  25.1 [x] - Write `serve/check_api.sh`: `curl` the 7 answers from `store/queries.sql` through the API and compare them to what psql returned; any difference is a bug
+  25.2 [x] - Time each request with `curl -w "%{time_total}\n"` and record whether we meet the under-500 ms bonus
+  25.3 [x] - Try a SQL injection input from class (`':--`) on every parameter, and confirm it's treated as plain text because of the `%s` parameters
+  25.4 [x] - Check: every answer matches the PDF or the bulletin, and every response is valid JSON
 
 - [ ] **Step 26 — Move the database to Cloud SQL (Nov 2–4, the Homework 5 migration)**
   26.1 [ ] - Start the Cloud SQL instance, and check under Billing → Credits that it isn't charging us; stop it after every session

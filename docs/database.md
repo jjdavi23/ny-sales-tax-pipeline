@@ -151,6 +151,48 @@ took **31–54 ms**, well under the 500 ms bonus target.
 | `get_tax("Miller Lite", "Albany")` | the default rule, taxable, 8% |
 | `get_tax("lemonade", "Oneida")` | 2 places: Oneida city (2541) 8%, Oneida County (3010) 8.75% |
 
+### `serve/check_api.sh` (Step 25) — the API gives the same answers as psql
+
+With the API running (`.venv/bin/uvicorn serve.app:app --reload`), `serve/check_api.sh`
+asks psql and the API each question from `store/queries.sql` and compares the answers
+line by line. All 10 checks pass, including every one of the 77 jurisdictions' rate
+layers (check 5a), which the script gets by asking the API about each jurisdiction by
+name. The script exits with an error if any answer differs or the API isn't running. We
+also pointed it at a fake API serving wrong data, and it failed, as it should.
+
+**Against the sources (Step 25.4).** We also compared the API's answers directly with
+the extracted sources, skipping the database:
+
+- **Jurisdictions:** all 77 rated jurisdictions in the PDF come back with the same
+  printed rate and MCTD marker.
+- **Aliases:** all 8 "see New York City" rows lead to New York City (8081).
+- **Beverage rules:** all 22 rules' sentences appear word for word in the bulletin, with
+  the bulletin's taxable or nontaxable label.
+- **JSON:** every kind of response (200, 400, 404, 422) is valid JSON.
+
+**SQL injection (Step 25.3).** The script also sends five attack inputs to every
+parameter: the one from class (`':--`), `' OR '1'='1`, `'; DROP TABLE jurisdiction; --`,
+and LIKE's wildcards `%` and `_`. Each one is treated as plain text that matches nothing:
+
+- **As a product:** it gets the default rule.
+- **As a place name:** it gets 404.
+- **Afterwards:** the tables still hold 77 jurisdictions and 22 rules.
+
+That's because every input reaches the database as a `%s` parameter, and
+`store/lookup.py` escapes `%` and `_` before using them in `LIKE`.
+
+**Timing (Step 25.2).** We timed every request with `curl -w "%{time_total}"`. Each
+request opens its own connection to hopper01, runs the query, and closes it. Over 4 runs
+of the script from campus plus 60 repeats of one lookup (96 requests), 95 took
+**44–65 ms**, well under the 500 ms bonus target. That's about the same as calling
+`store/lookup.py` directly (31–54 ms, above), so FastAPI adds very little on top of the
+database lookup.
+
+One request ("juice" in Albany) took 1053 ms once. The same request took 44–65 ms in all
+60 repeats. That's almost exactly one extra second, which looks like a single dropped
+network packet to hopper01 being resent, not our code. A slow network can still cost us
+the bonus during the demo.
+
 ## How to rebuild
 
 ```bash
