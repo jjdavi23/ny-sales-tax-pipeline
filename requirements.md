@@ -192,7 +192,7 @@ Every design choice, with the alternatives and why, is logged in [`docs/decision
   16.5 [x] - Print a report like `my_clean.py` did: rows read, records written of each kind, and each decision applied
   16.6 [x] - Check: the script runs, and `python -m json.tool` accepts the output
 
-- [ ] **Step 17 — Verify the JSON**
+- [x] **Step 17 — Verify the JSON**
   17.1 [x] - Automated: all 85 Pub 718 rows are accounted for (77 jurisdictions — 1 state, 57 counties, 19 cities including NYC — plus 8 aliases); state + local + MCTD equals the combined rate for every jurisdiction; every rule keeps its source sentence
   17.2 [x] - Manual (team): compare 10 jurisdictions and 10 beverage rules in the JSON to the PDF and the bulletin by hand
   17.3 [x] - Add the results, and the problems we hit, to `docs/schema.md`
@@ -239,12 +239,12 @@ Everything here uses what class covered: FastAPI and uvicorn (Homework 5, Oct 28
 Compute Engine VM (Nov 2–4), `curl` (class `new_supplier.py`), and OpenSSL (Dec 2–7). Per the
 professor (Nov 30), we skip MCP and GraphQL, and "minimal rendering" means raw JSON in the browser.
 
-- [ ] **Step 24 — Build the API locally (`serve/app.py`, FastAPI)**
-  24.1 [ ] - Add `fastapi` and `uvicorn` to `requirements.txt` (class installed `psycopg fastapi dotenv uvicorn`), pinned like the others, and install them into `.venv`
-  24.2 [ ] - Write `serve/app.py` in the style of class `supplier_queries.py`: `app = FastAPI()`, and one `@app.get` per question, each calling a `store/lookup.py` function. REST puts the query criteria in the URL (Nov 30), so they're query parameters: `GET /tax?product=lemonade&jurisdiction=Yonkers`, `GET /jurisdictions?name=lawrence`, and `GET /beverages` (lists every category, so a user can see what to type — the class idea from Dec 2)
-  24.3 [ ] - Return the class response shape: `{"status": "success", "count": ..., "data": ...}`, plus the inputs that were searched (like `"filters"` in `new_supplier.py`). Raise `HTTPException(status_code=404)` when no jurisdiction matches and `HTTPException(status_code=500, detail=str(e))` for anything else, as in class
-  24.4 [ ] - Run it with `uvicorn serve.app:app --reload` (class used `uvicorn hello:app ...`), and open each URL in the browser to see the raw JSON (our rendering)
-  24.5 [ ] - Check: `curl` every endpoint (as in `new_supplier.py`), including a no-match product (default rule), a no-match jurisdiction (404), an alias (Brooklyn), a spelling variant (Saint Lawrence), and an exempt product (milk → 0%)
+- [x] **Step 24 — Build the API locally (`serve/app.py`, FastAPI)**
+  24.1 [x] - Add `fastapi` and `uvicorn` to `requirements.txt` (class installed `psycopg fastapi dotenv uvicorn`), pinned like the others, and install them into `.venv`
+  24.2 [x] - Write `serve/app.py` in the style of class `supplier_queries.py`: `app = FastAPI()`, and one `@app.get` per question, each calling a `store/lookup.py` function. REST puts the query criteria in the URL (Nov 30), so they're query parameters: `GET /tax?product=lemonade&jurisdiction=Yonkers`, `GET /jurisdictions?name=lawrence`, and `GET /beverages` (lists every category, so a user can see what to type — the class idea from Dec 2)
+  24.3 [x] - Return the class response shape: `{"status": "success", "count": ..., "data": ...}`, plus the inputs that were searched (like `"filters"` in `new_supplier.py`). Raise `HTTPException(status_code=404)` when no jurisdiction matches and `HTTPException(status_code=500, detail=str(e))` for anything else, as in class
+  24.4 [x] - Run it with `uvicorn serve.app:app --reload` (class used `uvicorn hello:app ...`), and open each URL in the browser to see the raw JSON (our rendering)
+  24.5 [x] - Check: `curl` every endpoint (as in `new_supplier.py`), including a no-match product (default rule), a no-match jurisdiction (404), an alias (Brooklyn), a spelling variant (Saint Lawrence), and an exempt product (milk → 0%)
 
 - [ ] **Step 25 — Verify the API**
   25.1 [ ] - Write `serve/check_api.sh`: `curl` the 7 answers from `store/queries.sql` through the API and compare them to what psql returned; any difference is a bug
