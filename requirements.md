@@ -15,20 +15,20 @@ sales tax on a food or beverage product in any New York jurisdiction, and see wh
 
 ## Acceptance criteria
 
-- [ ] A front-end web application where you can look up the sales tax rate for a food or beverage product in any New York jurisdiction
+- [x] A front-end web application where you can look up the sales tax rate for a food or beverage product in any New York jurisdiction
   - [ ] **Bonus:** no front end at all — Claude runs the query against our API/MCP
-- [ ] It tells you when a product is tax-exempt (sales tax doesn't apply)
+- [x] It tells you when a product is tax-exempt (sales tax doesn't apply)
 - [x] We interpret the tax law and choose an appropriate JSON format to store it in
 - [x] The data is stored in a database of our choice
-- [ ] An API or MCP tool lets you query the tax rate and exemption data
-  - [ ] **Bonus:** retrieving a product's tax rate takes under 500 milliseconds
+- [x] An API or MCP tool lets you query the tax rate and exemption data
+  - [x] **Bonus:** retrieving a product's tax rate takes under 500 milliseconds
 
 From our use model ([`docs/use-model.md`](docs/use-model.md)):
 
-- [ ] You type a product close to the bulletin's terms ("lemonade", "beer", "milk") and a county, city, or NYC borough, and get the combined rate with its state, local, and MCTD parts
-- [ ] Exempt products return 0% and "exempt", with the bulletin sentence that makes them exempt
-- [ ] Jurisdiction names match case-insensitively and partially; NYC boroughs and spelling variants ("Saint Lawrence") resolve through aliases; a name that matches more than one place (Oneida, Oswego, New York) returns every match with its reporting code
-- [ ] A product that isn't listed gets the bulletin's default ("most beverages … are subject to sales tax"), labeled as the default; brand names, ZIP codes, non-beverage food, and past rates are out of scope
+- [x] You type a product close to the bulletin's terms ("lemonade", "beer", "milk") and a county, city, or NYC borough, and get the combined rate with its state, local, and MCTD parts
+- [x] Exempt products return 0% and "exempt", with the bulletin sentence that makes them exempt
+- [x] Jurisdiction names match case-insensitively and partially; NYC boroughs and spelling variants ("Saint Lawrence") resolve through aliases; a name that matches more than one place (Oneida, Oswego, New York) returns every match with its reporting code
+- [x] A product that isn't listed gets the bulletin's default ("most beverages … are subject to sales tax"), labeled as the default; brand names, ZIP codes, non-beverage food, and past rates are out of scope
 - [ ] Every answer cites its source edition (Publication 718 (2/25), Tax Bulletin ST-65)
 
 ## Data sources
@@ -272,9 +272,9 @@ professor (Nov 30), we skip MCP and GraphQL, and "minimal rendering" means raw J
   28.3 [x] - Check: `git log -p` and a search of the repo show no password, key, or IP-plus-password anywhere
 
 - [ ] **Step 29 — Final documentation (15% of the grade: "clearly documented for a new user")**
-  29.1 [ ] - Write `docs/api.md`: every endpoint, its parameters, an example URL, an example response, and its error codes
-  29.2 [ ] - README: fill in the Tech stack section, add a quick start (clone → venv → `.env` → `./rebuild.sh` → `uvicorn` → example URL), link every doc, and tick the checklist and acceptance criteria. Say which bonuses we met (under 500 ms) and which we skipped and why (no Claude/MCP, per the professor on Nov 30)
-  29.3 [ ] - Finish `prompts.md` so every step's prompt is logged, with what the AI did and what we checked
+  29.1 [x] - Write `docs/api.md`: every endpoint, its parameters, an example URL, an example response, and its error codes
+  29.2 [x] - README: fill in the Tech stack section, add a quick start (clone → venv → `.env` → `./rebuild.sh` → `uvicorn` → example URL), link every doc, and tick the checklist and acceptance criteria. Say which bonuses we met (under 500 ms) and which we skipped and why (no Claude/MCP, per the professor on Nov 30)
+  29.3 [x] - Finish `prompts.md` so every step's prompt is logged, with what the AI did and what we checked
   29.4 [ ] - Check: a teammate who didn't write the setup follows the README alone on a fresh clone, and we fix wherever they get stuck
 
 - [ ] **Step 30 — Presentation (5 minutes, live demo, non-technical audience)**
