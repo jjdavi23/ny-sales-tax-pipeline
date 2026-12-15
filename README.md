@@ -148,7 +148,7 @@ cd ny-sales-tax-pipeline
 **2. Make the virtual environment and install the packages:**
 
 ```bash
-python3 -m venv .venv
+python3 -m venv .venv                              # Windows (Git Bash): python -m venv .venv
 .venv/bin/pip install -r requirements.txt          # Windows (Git Bash): .venv/Scripts/pip
 ```
 
@@ -158,8 +158,10 @@ python3 -m venv .venv
 cp .env.example .env
 ```
 
-Then edit the `DATABASE_URL` line in `.env`. If your password has special characters
-such as `/`, `@`, `?`, or `#`, write them as `%2F`, `%40`, `%3F`, or `%23`.
+Then edit the `DATABASE_URL` line in `.env`: replace `USERNAME` and `PASSWORD` with your
+own hopper01 login, and `DATABASE_NAME` with `joe_jacobi_seb_ny` (our database). If your
+password has special characters such as `/`, `@`, `?`, or `#`, write them as `%2F`,
+`%40`, `%3F`, or `%23`.
 
 **4. Build the database** (only the database's owner can, because it drops and recreates
 the tables; teammates using ours skip this step):
