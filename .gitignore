@@ -2,6 +2,8 @@
 .env
 *.pem
 *.key
+# Passwords encrypted for a teammate (Step 28.1): send them, never commit them
+*.enc
 
 # Python
 __pycache__/

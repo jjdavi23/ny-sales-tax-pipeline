@@ -252,24 +252,24 @@ professor (Nov 30), we skip MCP and GraphQL, and "minimal rendering" means raw J
   25.3 [x] - Try a SQL injection input from class (`':--`) on every parameter, and confirm it's treated as plain text because of the `%s` parameters
   25.4 [x] - Check: every answer matches the PDF or the bulletin, and every response is valid JSON
 
-- [ ] **Step 26 — Move the database to Cloud SQL (Nov 2–4, the Homework 5 migration)**
-  26.1 [ ] - Start the Cloud SQL instance, and check under Billing → Credits that it isn't charging us; stop it after every session
-  26.2 [ ] - Authorize SLU's network (Connections → Networking → Public IP → Add a network, `69.6.96.0/19`) and make sure Private IP is on, so the VM can reach it internally
-  26.3 [ ] - Create a database for the project and a separate read-only user for the API (Users → Add user account, generated password) — "don't build apps on the admin `postgres` account" (Nov 4). Grant it only `CONNECT`, `USAGE` on `public`, and `SELECT` on our tables
-  26.4 [ ] - Copy the data from hopper01 with `pg_dump` and `pg_restore`, as in the Homework 5 migration (or point `DATABASE_URL` at Cloud SQL and run `./rebuild.sh`, which proves the rebuild works anywhere)
-  26.5 [ ] - Check: `psql -h <Cloud SQL public IP>` from campus, run `store/verify.sql`, and confirm the counts match hopper01
+- [x] **Step 26 — Move the database to Cloud SQL (Nov 2–4, the Homework 5 migration)**
+  26.1 [x] - Start the Cloud SQL instance, and check under Billing → Credits that it isn't charging us; stop it after every session
+  26.2 [x] - Authorize SLU's network (Connections → Networking → Public IP → Add a network, `69.6.96.0/19`) and make sure Private IP is on, so the VM can reach it internally
+  26.3 [x] - Create a database for the project and a separate read-only user for the API (Users → Add user account, generated password) — "don't build apps on the admin `postgres` account" (Nov 4). Grant it only `CONNECT`, `USAGE` on `public`, and `SELECT` on our tables
+  26.4 [x] - Copy the data from hopper01 with `pg_dump` and `pg_restore`, as in the Homework 5 migration (or point `DATABASE_URL` at Cloud SQL and run `./rebuild.sh`, which proves the rebuild works anywhere)
+  26.5 [x] - Check: `psql -h <Cloud SQL public IP>` from campus, run `store/verify.sql`, and confirm the counts match hopper01
 
-- [ ] **Step 27 — Deploy the API on the VM (Oct 28, Nov 4)**
-  27.1 [ ] - Start the Compute Engine VM and `ssh -i ~/.ssh/gcp user@<external IP>` with our SSH key
-  27.2 [ ] - Get the code onto the VM (`git clone` the public repo, or `scp -i ~/.ssh/gcp ... user@IP:` — don't forget the colon), create a venv, and `pip install -r requirements.txt`
-  27.3 [ ] - Create the VM's own `.env` with the API user's login and Cloud SQL's **internal** (172.x) IP, never committed
-  27.4 [ ] - Run `uvicorn serve.app:app --host 0.0.0.0 --port 8000`, and make sure the firewall rule (VPC network → Firewall, ingress, `tcp:8000`) exists
-  27.5 [ ] - Check: from a campus browser, open `http://<external IP>:8000/tax?product=lemonade&jurisdiction=Yonkers` and rerun `serve/check_api.sh` against the VM; stop the VM and Cloud SQL afterward
+- [x] **Step 27 — Deploy the API on the VM (Oct 28, Nov 4)**
+  27.1 [x] - Start the Compute Engine VM and `ssh -i ~/.ssh/gcp user@<external IP>` with our SSH key
+  27.2 [x] - Get the code onto the VM (`git clone` the public repo, or `scp -i ~/.ssh/gcp ... user@IP:` — don't forget the colon), create a venv, and `pip install -r requirements.txt`
+  27.3 [x] - Create the VM's own `.env` with the API user's login and Cloud SQL's **internal** (172.x) IP, never committed
+  27.4 [x] - Run `uvicorn serve.app:app --host 0.0.0.0 --port 8000`, and make sure the firewall rule (VPC network → Firewall, ingress, `tcp:8000`) exists
+  27.5 [x] - Check: from a campus browser, open `http://<external IP>:8000/tax?product=lemonade&jurisdiction=Yonkers` and rerun `serve/check_api.sh` against the VM; stop the VM and Cloud SQL afterward
 
 - [ ] **Step 28 — Security (Dec 2–7)**
   28.1 [ ] - Share the Cloud SQL passwords inside the team without sending them in plain text: each teammate makes an RSA key pair with OpenSSL, and we encrypt the password file *to* them with their **public** key (`openssl pkeyutl -encrypt -pubin`) — never commit the keys or the decrypted file
-  28.2 [ ] - Write `docs/security.md` using the CIA triad: confidentiality (`.env` never committed, the public repo, SSH keys, encrypted password sharing, the read-only API user), integrity (the SHA-256 checksums in `data/raw/MANIFEST.md`, `%s` parameters against SQL injection, CHECK constraints), and availability (`rebuild.sh`, and the VM and Cloud SQL being stopped when not in use)
-  28.3 [ ] - Check: `git log -p` and a search of the repo show no password, key, or IP-plus-password anywhere
+  28.2 [x] - Write `docs/security.md` using the CIA triad: confidentiality (`.env` never committed, the public repo, SSH keys, encrypted password sharing, the read-only API user), integrity (the SHA-256 checksums in `data/raw/MANIFEST.md`, `%s` parameters against SQL injection, CHECK constraints), and availability (`rebuild.sh`, and the VM and Cloud SQL being stopped when not in use)
+  28.3 [x] - Check: `git log -p` and a search of the repo show no password, key, or IP-plus-password anywhere
 
 - [ ] **Step 29 — Final documentation (15% of the grade: "clearly documented for a new user")**
   29.1 [ ] - Write `docs/api.md`: every endpoint, its parameters, an example URL, an example response, and its error codes

@@ -193,6 +193,70 @@ One request ("juice" in Albany) took 1053 ms once. The same request took 44–65
 network packet to hopper01 being resent, not our code. A slow network can still cost us
 the bonus during the demo.
 
+## Cloud SQL and the VM (Steps 26–27)
+
+**Cloud SQL (Step 26).** The database was copied from hopper01 to Cloud SQL (PostgreSQL 18)
+with `pg_dump --format=custom` and `pg_restore --no-owner --no-privileges
+--single-transaction`. `store/verify.sql` prints the same output on both servers, and a
+fingerprint (`md5` of every row) of all 9 tables and the view is identical.
+
+**The `tax_api` user.** The API logs in as `tax_api`, never as the admin user `postgres`.
+Cloud SQL gives every user made on the console's Users page the `cloudsqlsuperuser` role,
+which lets it create databases, roles, and tables. So, as `postgres`, we ran:
+
+```sql
+REVOKE cloudsqlsuperuser FROM tax_api;
+ALTER ROLE tax_api NOCREATEDB NOCREATEROLE;
+REVOKE ALL ON DATABASE joe_jacobi_seb_ny FROM PUBLIC;
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+GRANT CONNECT ON DATABASE joe_jacobi_seb_ny TO tax_api;
+GRANT USAGE ON SCHEMA public TO tax_api;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO tax_api;  -- after the restore
+```
+
+Logged in as `tax_api`, every change was refused: `CREATE TABLE`, `CREATE TEMP TABLE`,
+`INSERT`, `UPDATE`, `DELETE`, `TRUNCATE`, `DROP TABLE`, `DROP VIEW`, `CREATE ROLE`,
+`CREATE DATABASE`, and `GRANT`. Only reading works.
+
+**Who can reach Cloud SQL.** Only SLU's network (`69.6.96.0/19`, an authorized network
+on the public IP) and our VM (over the private IP, inside Google's network). The
+passwords live only in each person's `.env` and in the VM's `.env`, never in the repo.
+
+**The VM (Step 27).** An `e2-micro` Compute Engine VM running Debian 13 and Python 3.13.
+It has the repo cloned, a venv with `requirements.txt`, and its own `.env` (mode 600,
+git-ignored). That `.env` holds only `tax_api`'s login and Cloud SQL's **private** IP.
+The firewall rule `port8000` lets requests reach port 8000.
+
+To start the API after the VM boots (it doesn't start by itself), log in with
+`ssh -i ~/.ssh/gcp jjdavi23@<external IP>` and run:
+
+```bash
+cd ~/ny-sales-tax-pipeline && nohup .venv/bin/uvicorn serve.app:app --host 0.0.0.0 --port 8000 > ~/uvicorn.log 2>&1 &
+```
+
+`nohup` keeps it running after you log out. To stop it, run `pkill -f "[u]vicorn serve.app"`.
+The brackets stop `pkill` from matching a command line that contains the plain text
+`uvicorn serve.app`, which once made our own SSH command kill itself. The external IP is
+*ephemeral*: it can change each time the VM is stopped and started, so check it in the
+console before a demo.
+
+**Checks from campus (Step 27.5).**
+
+- **Browser:** `http://<external IP>:8000/tax?product=lemonade&jurisdiction=Yonkers`
+  shows the raw JSON.
+- **The same answers as hopper01:** `serve/check_api.sh http://<external IP>:8000` passes
+  every check, comparing the VM's API (reading Cloud SQL) with psql on hopper01.
+- **Timing:** each request takes **406–493 ms**, under the 500 ms bonus, but only just. The
+  `e2-micro` spends most of that opening a new encrypted connection to Cloud SQL for every
+  request. The very first request after starting took 1.3 s, and while Debian was
+  installing updates right after boot, requests took 1–2 s. Before a demo, start the VM
+  early and send one request to warm it up.
+- **Campus drops some attack URLs.** SLU's campus network drops any request whose URL looks
+  like SQL injection (`' OR '1'='1`, `DROP TABLE`) before it leaves campus. Those requests
+  never appear in the VM's log, and `check_api.sh` reports them as "dropped by the network",
+  not as failures. Sent from inside the VM, the same inputs give the right answers: the
+  default rule as a product, 404 as a place name.
+
 ## How to rebuild
 
 ```bash

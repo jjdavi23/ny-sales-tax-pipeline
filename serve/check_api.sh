@@ -180,32 +180,48 @@ check "7c. Miller Lite in Albany (default)"    "$(lookup_sql 'Miller Lite' Alban
 # text that matches nothing: as a product it gets the default rule, and as a
 # place it gets 404. % and _ are LIKE's wildcards; lookup.py escapes them, so
 # they can't match everything either. Afterwards the tables must be untouched.
-status_of() {   # print only the HTTP status code of a GET
-    local path=$1
-    shift
-    curl -s -G -o /dev/null -w "%{http_code}" "$API$path" "$@" < /dev/null
+#
+# Some networks (SLU's campus network, for one) drop requests whose URL looks like
+# SQL injection before they ever reach the API, so curl gets no response at all
+# (status 000). That says nothing about our API, so those tries are counted as
+# "dropped by the network" and skipped, not failed. A wrong answer or a 500 still fails.
+DROPPED=0
+attack_checks() {   # attack_checks "title" expected path name-of-the-attacked-parameter [other parameters...]
+    local title=$1 expected=$2 path=$3 param=$4
+    shift 4
+    local want="" got="" response status body attack tested=0
+    for attack in "${ATTACKS[@]}"; do
+        response=$(curl -s -G -w $'\n%{http_code}' "$API$path" --data-urlencode "$param=$attack" "$@" < /dev/null || true)
+        status=${response##*$'\n'}
+        body=${response%$'\n'*}
+        if [ "$status" == "000" ]; then
+            DROPPED=$((DROPPED + 1))
+            continue
+        fi
+        tested=$((tested + 1))
+        want+="$expected"$'\n'
+        if [ "$expected" == "404" ]; then
+            got+="$status"$'\n'
+        else
+            got+="$(echo "$body" | pick jurisdiction matched_by 2>/dev/null || echo "HTTP $status")"$'\n'
+        fi
+    done
+    check "$title ($tested of ${#ATTACKS[@]} tries reached the API)" "$want" "$got"
 }
 ATTACKS=("':--" "' OR '1'='1" "'; DROP TABLE jurisdiction; --" "%" "_")
 ROWS_BEFORE=$(sql "SELECT (SELECT count(*) FROM jurisdiction) || ' jurisdictions, '
                        || (SELECT count(*) FROM beverage_rule) || ' rules'")
-check "8a. Injection as the product: the default rule (${#ATTACKS[@]} tries)" \
-    "$(for attack in "${ATTACKS[@]}"; do echo "Albany|default"; done)" \
-    "$(for attack in "${ATTACKS[@]}"; do
-        api /tax --data-urlencode "product=$attack" --data-urlencode "jurisdiction=Albany" \
-            | pick jurisdiction matched_by
-    done)"
-check "8b. Injection as the jurisdiction: 404 (${#ATTACKS[@]} tries)" \
-    "$(for attack in "${ATTACKS[@]}"; do echo 404; done)" \
-    "$(for attack in "${ATTACKS[@]}"; do
-        status_of /tax --data-urlencode "product=milk" --data-urlencode "jurisdiction=$attack"
-        echo
-    done)"
-check "8c. Injection as a jurisdiction name: 404 (${#ATTACKS[@]} tries)" \
-    "$(for attack in "${ATTACKS[@]}"; do echo 404; done)" \
-    "$(for attack in "${ATTACKS[@]}"; do
-        status_of /jurisdictions --data-urlencode "name=$attack"
-        echo
-    done)"
+attack_checks "8a. Injection as the product: the default rule" "Albany|default" /tax product --data-urlencode "jurisdiction=Albany"
+attack_checks "8b. Injection as the jurisdiction: 404"         "404"            /tax jurisdiction --data-urlencode "product=milk"
+attack_checks "8c. Injection as a jurisdiction name: 404"      "404"            /jurisdictions name
+if [ "$DROPPED" -gt 0 ]; then
+    echo "      ($DROPPED of $((3 * ${#ATTACKS[@]})) attack requests got no response at all: the network between"
+    echo "       here and the API dropped them, so they were skipped. Run from the VM itself to test them.)"
+fi
+if ! api /beverages > /dev/null; then
+    echo "FAIL  The API stopped answering after the injection tries"
+    FAILED=$((FAILED + 1))
+fi
 check "8d. The tables are untouched afterwards ($ROWS_BEFORE)" \
     "$ROWS_BEFORE" \
     "$(sql "SELECT (SELECT count(*) FROM jurisdiction) || ' jurisdictions, '

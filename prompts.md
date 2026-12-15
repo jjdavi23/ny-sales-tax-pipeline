@@ -97,19 +97,19 @@ README and say Python 3.11+ is required
 [x]95. Read requirements.md and execute step 25.2 and mark complete when done
 [x]96. Read requirements.md and execute step 25.3 and mark complete when done
 [x]97. Read requirements.md and execute step 25.4 and mark complete when done
-[ ]98. Read requirements.md and execute step 26.1 and mark complete when done
-[ ]99. Read requirements.md and execute step 26.2 and mark complete when done
-[ ]100. Read requirements.md and execute step 26.3 and mark complete when done
-[ ]101. Read requirements.md and execute step 26.4 and mark complete when done
-[ ]102. Read requirements.md and execute step 26.5 and mark complete when done
-[ ]103. Read requirements.md and execute step 27.1 and mark complete when done
-[ ]104. Read requirements.md and execute step 27.2 and mark complete when done
-[ ]105. Read requirements.md and execute step 27.3 and mark complete when done
-[ ]106. Read requirements.md and execute step 27.4 and mark complete when done
-[ ]107. Read requirements.md and execute step 27.5 and mark complete when done
-[ ]108. Read requirements.md and execute step 28.1 and mark complete when done
-[ ]109. Read requirements.md and execute step 28.2 and mark complete when done
-[ ]110. Read requirements.md and execute step 28.3 and mark complete when done
+[x]98. Read requirements.md and execute step 26.1 and mark complete when done
+[x]99. Read requirements.md and execute step 26.2 and mark complete when done
+[x]100. Read requirements.md and execute step 26.3 and mark complete when done
+[x]101. Read requirements.md and execute step 26.4 and mark complete when done
+[x]102. Read requirements.md and execute step 26.5 and mark complete when done
+[x]103. Read requirements.md and execute step 27.1 and mark complete when done
+[x]104. Read requirements.md and execute step 27.2 and mark complete when done
+[x]105. Read requirements.md and execute step 27.3 and mark complete when done
+[x]106. Read requirements.md and execute step 27.4 and mark complete when done
+[x]107. Read requirements.md and execute step 27.5 and mark complete when done
+[x]108. Read requirements.md and execute step 28.1 and mark complete when done
+[x]109. Read requirements.md and execute step 28.2 and mark complete when done
+[x]110. Read requirements.md and execute step 28.3 and mark complete when done
 [ ]111. Read requirements.md and execute step 29.1 and mark complete when done
 [ ]112. Read requirements.md and execute step 29.2 and mark complete when done
 [ ]113. Read requirements.md and execute step 29.3 and mark complete when done
