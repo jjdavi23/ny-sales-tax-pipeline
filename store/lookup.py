@@ -1,10 +1,8 @@
-"""Look up tax rates and drink rules in the database. The API calls these functions.
+#Look up tax rates and drink rules in the database. The API calls these functions.
+#Run from the repo root to try some examples and time them:
+# .venv/bin/python store/lookup.py
+#What the user types is always passed as a parameter, never pasted into the SQL.
 
-Run from the repo root to try some examples and time them:
-    .venv/bin/python store/lookup.py
-
-What the user types is always passed as a parameter, never pasted into the SQL.
-"""
 
 import json
 import time

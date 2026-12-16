@@ -1,10 +1,10 @@
-"""Load data/processed/ny_sales_tax.json into the database.
+#Load data/processed/ny_sales_tax.json into the database.
 
-Run from the repo root, after store/schema.sql has made the empty tables:
-    .venv/bin/python store/load.py
+#Run from the repo root, after store/schema.sql has made the empty tables:
+#  .venv/bin/python store/load.py
 
-It's all or nothing. If anything fails, none of it is saved.
-"""
+#It's all or nothing. If anything fails, none of it is saved.
+
 
 import json
 import pathlib

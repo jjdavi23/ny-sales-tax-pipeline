@@ -1,10 +1,10 @@
-"""Extract the Publication 718 rate table into data/extracted/pub718_rates.csv.
+#Extract the Publication 718 rate table into data/extracted/pub718_rates.csv.
 
-Run from the repo root:
-    .venv/bin/python extract/extract_pub718.py
+#Run from the repo root:
+# .venv/bin/python extract/extract_pub718.py
 
-Rates stay exactly as printed ("8⅜"). transform.py turns them into numbers.
-"""
+#Rates stay exactly as printed ("8⅜"). transform.py turns them into numbers.
+
 
 import pathlib
 
@@ -31,12 +31,12 @@ def split_footnote_marker(jurisdiction: str | None) -> tuple[str, str]:
 def resolve_names(
     data_rows: list[list[str | None]], group_start: int
 ) -> dict[int, str | None]:
-    """Match every row in one column group with its place name.
 
-    The PDF puts a county and its cities in one cell ("St. Lawrence – except"
-    with "Ogdensburg (city)" under it), so the city's own row comes out with
-    no name. This is the bug that lost 18 city names in our first version.
-    """
+#Match every row in one column group with its place name.
+#The PDF puts a county and its cities in one cell ("St. Lawrence – except"
+#with "Ogdensburg (city)" under it), so the city's own row comes out with
+#no name. This is the bug that lost 18 city names in our first version.
+
     names = {}
     pending_lines: list[str] = []  # city names waiting for their row
     for row_index, row in enumerate(data_rows):
@@ -101,7 +101,7 @@ def extract_rows(table: list[list[str | None]]) -> list[dict[str, str]]:
 
 def main() -> None:
     with pdfplumber.open(RAW_PDF) as pdf:
-        # one page with one table on it
+        #one page with one table on it
         table = pdf.pages[0].find_tables()[0].extract()
 
     records = extract_rows(table)

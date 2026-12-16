@@ -1,4 +1,4 @@
--- Verify the loaded database (Step 20).
+-- Verify the loaded database.
 --     psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f store/verify.sql
 --
 -- Each check prints what it found next to what it should be. The last section

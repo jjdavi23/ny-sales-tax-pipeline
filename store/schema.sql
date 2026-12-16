@@ -1,4 +1,4 @@
--- Create the tables for the NY sales tax database (Step 18).
+-- Create the tables for the NY sales tax database.
 -- The design, and why, is in docs/schema.md and docs/normalization.md.
 --
 -- The owner runs it from the repo root:

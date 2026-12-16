@@ -1,109 +1,132 @@
-# Functional dependencies and normalization
+# Normalization
 
-We started with one big table holding everything about a place, listed its functional
-dependencies (FDs), and split it until every table was in BCNF. Then we did the same for the
-beverage rules.
+We started with two big tables, one for places and one for drinks, and split them until every
+table was in 4NF. This is how they became the nine tables in
+[schema.sql](../store/schema.sql). Keys are in **bold**.
 
-A table is in **BCNF** when the left side of every non-trivial FD is a superkey.
+## 1. The two big tables
 
-## 1. Places
+`place`(**reporting_code**, name, kind, county_code, county_name, local_rate, in_mctd,
+state_rate, mctd_rate, combined_rate, rate_as_printed, source_id, source_title, source_edition)
 
-**R**(code, name, kind, ccode, cname, local, mctd?, state, mctd_rate, combined, printed, sid,
-stitle, surl, sedition, ssha)
+| reporting_code | name | county_name | state_rate | local_rate | combined_rate | rate_as_printed |
+|---|---|---|---|---|---|---|
+| 5581 | Westchester | | 4.000 | 4.000 | 8.375 | 8⅜ |
+| 5521 | Mount Vernon | Westchester | 4.000 | 4.000 | 8.375 | 8⅜ |
+| 6511 | Yonkers | Westchester | 4.000 | 4.500 | 8.875 | 8⅞ |
+| 4012 | Ogdensburg | St. Lawrence | 4.000 | 4.000 | 8.000 | 8 |
 
-`code` is the reporting code, `ccode` and `cname` are the county's code and name, `mctd?` is
-whether it's in the MCTD, and `sid` is the source's ID. The last four describe the source.
+`beverage`(**rule_id**, category, taxable, conditions, source_sentence, examples,
+search_terms, source_id, source_title)
+
+| rule_id | category | examples | search_terms |
+|---|---|---|---|
+| 1 | Fruit drinks with less than 70% fruit juice | lemonade, cranberry juice cocktail | fruit drink, juice, juice drink, lemonade, cranberry juice cocktail |
+
+What's wrong with them:
+
+- **Repeated facts.** The 4% state rate is on all 77 rows. If it changed, we'd have to fix 77
+  rows, and missing one would make the table disagree with itself (an update anomaly).
+- **A stored total.** combined_rate is state + local + MCTD, so a stored copy could be wrong.
+- **Lists in one cell.** That breaks 1NF, and there's no good way to ask "which rules match
+  juice?"
+
+## 2. Splitting place (BCNF)
+
+A table is in BCNF when the left side of every non-trivial functional dependency (FD) is a
+superkey.
 
 ### The FDs
 
 | # | FD | Why |
 |---|---|---|
-| F1 | code → name, kind, ccode, local, mctd?, sid | Each code is one place |
-| F2 | ccode → cname | A county's code gives its name |
-| F3 | ∅ → state, mctd_rate | 4% and ⅜% are the same for everyone |
-| F4 | local, mctd? → combined | The combined rate is just the parts added up |
-| F5 | combined → printed, and printed → combined | 8.875 is always printed as `8⅞` |
-| F6 | sid → stitle, surl, sedition, ssha | Each source ID is one document |
-| F7 | ccode → mctd? | The MCTD is made of whole counties, so a city is in it if its county is |
+| F1 | reporting_code → name, kind, county_code, local_rate, in_mctd, source_id | Each code is one place |
+| F2 | source_id → source_title, source_edition | Each source ID is one document |
+| F3 | ∅ → state_rate, mctd_rate | 4% and ⅜% are the same for everyone |
+| F4 | combined_rate → rate_as_printed, and the reverse | 8.875 is always printed as `8⅞` |
+| F5 | local_rate, in_mctd → combined_rate | It's just the parts added up |
+| F6 | county_code → county_name | A county's code gives its name |
+| F7 | county_code → in_mctd, for cities | A city is in the MCTD if its county is |
 
 These are **not** FDs:
 
-- name → code, because Oneida and Oswego are each a county and a city.
-- ccode → local, because Yonkers (4½%) and Mount Vernon (4%) are both in Westchester.
-- combined → code, because 52 places have the same 8% rate.
+- name → reporting_code, because Oneida and Oswego are each a county and a city.
+- county_code → local_rate, because Yonkers (4½%) and Mount Vernon (4%) are both in Westchester.
 
 ### The key
 
-Find {code}⁺:
+Find {reporting_code}⁺:
 
-1. Start with {code}
-2. F1 adds name, kind, ccode, local, mctd?, sid
-3. F2 adds cname
-4. F3 adds state, mctd_rate
-5. F4 adds combined
-6. F5 adds printed
-7. F6 adds stitle, surl, sedition, ssha
+1. F1 adds name, kind, county_code, local_rate, in_mctd, source_id
+2. F2 adds source_title, source_edition
+3. F3 adds state_rate, mctd_rate
+4. F5 adds combined_rate, then F4 adds rate_as_printed
+5. F6 adds county_name
 
-That's all 16 attributes, so **code is a key**.
+That's all 14 columns, so **reporting_code is a key**.
 
-### Splitting it into BCNF
+### The splits
 
-R isn't in BCNF, because the left sides of F2 through F7 aren't superkeys. For each one, we move
-α → β into its own table and take β out of the big one.
+The left sides of F2 through F7 aren't superkeys, so place isn't in BCNF. We fixed them one at a
+time:
 
-| Step | FD | What it repeated | What we did |
-|---|---|---|---|
-| 1 | F6 | The source's details on all 77 rows | `source` table |
-| 2 | F3 | 4% and ⅜% on every row | `rate_layer` table, one row per layer |
-| 3 | F5 | `8` on 52 rows | `rate_notation` table |
-| 4 | F4 | A total we can calculate | The `jurisdiction_rate` view calculates it |
-| 5 | F2 | "Westchester" on 4 city rows | `county_code` is a foreign key to the same table |
-| 6 | F7 | Westchester's `*` on all 4 of its cities | `mctd_member` table: 7 counties and New York City |
+| FD | What it repeated | What we did |
+|---|---|---|
+| F2 | The source's title on all 77 rows | `source` table |
+| F3 | 4% and ⅜% on all 77 rows | `rate_layer` table, 2 rows |
+| F4 | `8` next to 8.000 on 52 rows | `rate_notation` table, 11 rows |
+| F5 | A total we can calculate | Dropped it. The `jurisdiction_rate` view adds it up |
+| F6 | "Westchester" on its 4 cities | Dropped it. county_code is a foreign key to the same table |
+| F7 | The MCTD flag on those same 4 cities | `mctd_member` table, 8 rows: 7 counties and New York City |
 
-What's left is **`jurisdiction`**(code, name, kind, ccode, local, sid), and everything in it
-depends on the code.
+What's left is `jurisdiction`(**reporting_code**, name, kind, county_code, local_rate,
+source_id). Everything in it depends on reporting_code and nothing else, so it's in BCNF.
 
-Step 6 is a **transitive dependency**: code → ccode → mctd?. New York City is in the MCTD but has
-no county, so it gets its own row in `mctd_member`.
+12 places pay the MCTD rate, but `mctd_member` only needs 8 rows, because the 4 Westchester
+cities get it through their county.
 
-**Every split is lossless.** The column both halves share is a key in one of them, so joining
-them gives back exactly the original rows.
+**The splits are lossless.** The column two tables share is a key in one of them, so joining them
+gives back exactly the rows we started with.
 
-**Every FD is still enforced,** by a key, a foreign key or the view.
+## 3. Splitting beverage (1NF, BCNF, 4NF)
 
-## 2. Beverage rules
+**1NF.** We put one value in each cell. With both lists in the same table, rule 1 becomes
+2 examples × 5 terms = 10 rows, and the key is now {rule_id, example, term}.
 
-**B**(rule_id, category, taxable, conditions, source_sentence, term, sid, stitle, ...)
+**BCNF.** rule_id → category, taxable, conditions, source_sentence, source_id, but rule_id is only
+part of the key. Those columns moved to `beverage_rule`(**rule_id**, ...), and source_title
+is already in `source`. That leaves (rule_id, example, term).
 
-- rule_id → category, taxable, conditions, source_sentence, sid
-- category → rule_id, and source_sentence → rule_id
-- sid → stitle, ...
-- term → rule_id is **not** an FD, because "juice" belongs to three rules.
+**4NF.** A table is in 4NF when the left side of every non-trivial multivalued dependency is a
+superkey. The leftover table has no non-trivial FDs, so it passes BCNF, but it still has a
+problem:
 
-The key is **{rule_id, term}**. But category, taxable and the rest depend on only rule_id, which
-is part of the key. That's a partial dependency, so B isn't even in 2NF, and every sentence would
-repeat for each of its search terms.
+- A rule's examples and its search terms are two separate lists, and the table has to pair every
+  example with every term.
+- That's a multivalued dependency: rule_id ↠ example and rule_id ↠ term.
+- rule_id isn't a superkey, so the table isn't in 4NF.
 
-We split it into **`beverage_rule`**(rule_id, category, taxable, ...) and
-**`beverage_term`**(term, rule_id). They share rule_id, the key of `beverage_rule`, so the split
-is lossless, and both are in BCNF.
+The fix is to split it into (rule_id, example) and (rule_id, term). The example drinks are already
+covered by the search terms, so we only kept the second one:
+`beverage_term`(**term, rule_id**). Rule 1 is now 5 rows instead of 10. The key is both columns
+because one word can match several rules: "juice" has three.
 
-### 4NF
+## 4. The final tables
 
-A rule could have two separate lists: its example drinks and its search terms. In one table,
-(rule_id, example, term), every example would have to be paired with every term. That's a
-multivalued dependency, rule_id ↠ example, and it breaks 4NF.
+| Table | Key | What's in it |
+|---|---|---|
+| `source` | source_id | The 2 documents we used |
+| `rate_layer` | layer | The state rate and the MCTD rate |
+| `rate_notation` | rate | How each rate is printed |
+| `jurisdiction` | reporting_code | The 77 places and their local rates |
+| `mctd_member` | reporting_code | The 7 counties and New York City that make up the MCTD |
+| `jurisdiction_alias` | alias | 10 other names for places, like Brooklyn |
+| `beverage_rule` | rule_id | The 22 drink rules |
+| `beverage_term` | (term, rule_id) | The 88 search words |
+| `purchase_rule` | rule_id | The 4 rules about who's buying |
 
-We avoided it by keeping one list, where the examples are the search terms.
+`jurisdiction_alias` and `purchase_rule` didn't come from a split. They hold facts that never
+fit in the two big tables.
 
-## 3. The other two tables
-
-- **`jurisdiction_alias`**: alias → reporting_code, origin. The key is alias.
-- **`purchase_rule`**: rule_id → everything else. The key is rule_id, and source_sentence could
-  also be one.
-
-## Result
-
-All nine tables are in **BCNF** and **4NF**: `source`, `rate_layer`, `rate_notation`,
-`jurisdiction`, `mctd_member`, `jurisdiction_alias`, `beverage_rule`, `beverage_term` and
-`purchase_rule`.
+**All nine are in BCNF and 4NF.** In each one, every FD starts from a key, and no table holds two
+separate lists. The ER diagram is in [schema.md](schema.md#er-diagram).

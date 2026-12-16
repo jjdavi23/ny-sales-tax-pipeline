@@ -2,7 +2,7 @@
 .env
 *.pem
 *.key
-# Passwords encrypted for a teammate (Step 28.1): send them, never commit them
+# Passwords encrypted for a teammate: send them, never commit them
 *.enc
 
 # Python

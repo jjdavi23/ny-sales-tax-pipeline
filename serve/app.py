@@ -19,7 +19,7 @@ app = FastAPI(title="New York sales tax on beverages")
 
 
 def require_text(name: str, value: str) -> None:
-    """Send a 400 if the search is blank."""
+    #Send a 400 if the search is blank.
     # a blank search would match every place and every rule
     if not value.strip():
         raise HTTPException(status_code=400, detail=f"{name} can't be blank")
@@ -66,7 +66,7 @@ def jurisdictions(name: str):
 
 @app.get("/beverages")
 def beverages():
-    """Every drink rule and the words that find it."""
+    #Every drink rule and the words that find it.
     try:
         rows = list_beverage_rules()
     except Exception as e:

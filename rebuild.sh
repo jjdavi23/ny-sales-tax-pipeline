@@ -1,5 +1,5 @@
 #!/bin/bash
-# Rebuild the whole database from the raw source files (Step 22).
+# Rebuild the whole database from the raw source files.
 #
 #     ./rebuild.sh
 #

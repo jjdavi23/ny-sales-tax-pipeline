@@ -1,11 +1,10 @@
-"""Turn the two CSVs into data/processed/ny_sales_tax.json.
+#Turn the two CSVs into data/processed/ny_sales_tax.json.
 
-Run from the repo root:
-    .venv/bin/python transform/transform.py
+#Run from the repo root:
+# .venv/bin/python transform/transform.py
+#If something doesn't look right the script stops instead of guessing, because
+#a wrong tax rate is worse than no answer. docs/schema.md explains our choices.
 
-If something doesn't look right the script stops instead of guessing, because
-a wrong tax rate is worse than no answer. docs/schema.md explains our choices.
-"""
 
 import json
 import pathlib

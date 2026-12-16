@@ -1,4 +1,4 @@
--- Sample queries (Step 21).
+-- Sample queries.
 --     psql "$DATABASE_URL" -f store/queries.sql
 -- Each answer is checked by hand against Publication 718 or the bulletin in
 -- docs/database.md.

@@ -1,8 +1,8 @@
 #!/bin/bash
-# Check the API against the database (Step 25.1).
+# Check the API against the database.
 #
 #     serve/check_api.sh                         # the API running on this laptop
-#     serve/check_api.sh http://<VM IP>:8000     # the API on the VM (Step 27.5)
+#     serve/check_api.sh http://<VM IP>:8000     # the API on the VM
 #
 # For each question in store/queries.sql, this asks psql and the API the same
 # thing, writes both answers as the same kind of plain-text lines (fields
@@ -175,7 +175,7 @@ check "7a. Lemonade in Yonkers (taxable)"      "$(lookup_sql lemonade Yonkers)" 
 check "7b. Milk in St. Lawrence (exempt)"      "$(lookup_sql milk 'St. Lawrence')"     "$(lookup_api milk 'St. Lawrence')"
 check "7c. Miller Lite in Albany (default)"    "$(lookup_sql 'Miller Lite' Albany)"    "$(lookup_api 'Miller Lite' Albany)"
 
-# Step 25.3: SQL injection inputs, starting with the one from class (':--).
+# SQL injection inputs, starting with the one from class (':--).
 # Every input reaches the database as a %s parameter, so each of these is just
 # text that matches nothing: as a product it gets the default rule, and as a
 # place it gets 404. % and _ are LIKE's wildcards; lookup.py escapes them, so
@@ -227,7 +227,7 @@ check "8d. The tables are untouched afterwards ($ROWS_BEFORE)" \
     "$(sql "SELECT (SELECT count(*) FROM jurisdiction) || ' jurisdictions, '
                 || (SELECT count(*) FROM beverage_rule) || ' rules'")"
 
-# Step 25.2: time each request the class way, with curl -w "%{time_total}"
+# Time each request the class way, with curl -w "%{time_total}"
 # (seconds). Each request opens its own connection to the database, runs the
 # query, and closes it. This only reports; being slow doesn't fail the check.
 SLOWEST=0
