@@ -12,6 +12,7 @@ load_dotenv(verbose = True)
 db_url = os.environ.get("DATABASE_URL")
 
 
+# stop right away if .env is missing, instead of failing later when we query
 if db_url is None:
     raise ValueError("DATABASE_URL not set!")
 
@@ -19,15 +20,17 @@ if db_url is None:
 @contextmanager # called a decorator in python
 def connect() -> Generator[Any, Any, Any]:
 
-    # connect to database
+    # set conn first so finally can check it even if the connection fails
     conn = None
     try:
+        # connect to database
         conn = psycopg.connect(conninfo=db_url)
-        yield conn
+        yield conn # the code inside the "with" block runs here
     except psycopg.Connection.Error as err:
         print(err)
         raise # rethrows the exception to whoever called connect
     finally:
+        # always close it. We never commit here, so anything uncommitted is undone
         if conn is not None:
             conn.close()
 

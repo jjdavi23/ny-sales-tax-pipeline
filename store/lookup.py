@@ -1,14 +1,9 @@
-"""Look up sales tax rates and beverage rules (Step 21), in the style of class
-get_supplier_info.py. Week 3's FastAPI endpoints call these functions.
+"""Look up tax rates and drink rules in the database. The API calls these functions.
 
-Run from the repo root to try the use-model examples and time them:
-    .venv/bin/python store/lookup.py        (macOS / Linux)
-    .venv/Scripts/python store/lookup.py    (Windows)
+Run from the repo root to try some examples and time them:
+    .venv/bin/python store/lookup.py
 
-Every function returns a list of dicts (one per row). FastAPI turns those into
-JSON itself, so the functions don't call json.dumps; only the __main__ block
-below does, to print them. User input only ever reaches the database as a %s
-parameter, never pasted into the SQL (the "BAD!!!!" example from class).
+What the user types is always passed as a parameter, never pasted into the SQL.
 """
 
 import json
@@ -19,10 +14,10 @@ from psycopg.rows import dict_row
 
 from connect import connect
 
-# Exact matches win; if there are none, fall back to partial matches. A name can
-# match several jurisdictions (Oneida, Oswego), and a product several rules
-# ("juice"); every match is returned. A product with no match at all gets the
-# default rule. See docs/use-model.md.
+# j finds the places and r finds the drink rules. Both try an exact match first,
+# then a partial one. If no drink matches we use the default rule (taxable).
+# The CROSS JOIN pairs every place with every rule, because "Oneida" is two
+# places and "juice" is three rules.
 TAX_QUERY = """
 WITH j_exact AS (
     SELECT reporting_code FROM jurisdiction WHERE lower(name) = %(jurisdiction)s
@@ -72,6 +67,7 @@ JOIN beverage_rule br ON br.rule_id = r.rule_id
 ORDER BY jr.reporting_code, br.rule_id
 """
 
+# the same place search as above, without the drink part
 JURISDICTION_QUERY = """
 WITH j_exact AS (
     SELECT reporting_code FROM jurisdiction WHERE lower(name) = %(name)s
@@ -92,6 +88,7 @@ WHERE jr.reporting_code IN (SELECT reporting_code FROM j_exact)
 ORDER BY jr.reporting_code
 """
 
+# array_agg puts all of a rule's search words into one list
 RULES_QUERY = """
 SELECT r.rule_id, r.category, r.taxable, r.conditions, r.is_default,
        coalesce(array_agg(t.term ORDER BY t.term) FILTER (WHERE t.term IS NOT NULL),
@@ -111,19 +108,20 @@ ORDER BY rule_id
 
 
 def _like_pattern(text: str) -> str:
-    """'%text%' for a partial match, with LIKE's own wildcards (% and _) in the
-    user's text escaped, so typing '%' can't match everything."""
+    """Wrap the text in % signs so LIKE finds partial matches."""
+    # % and _ mean "anything" in LIKE, so escape them or typing % would match every row
     escaped = text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
     return "%" + escaped + "%"
 
 
 def _plain(rows: list[dict]) -> list[dict]:
-    """numeric columns come back as Decimal, which json.dumps can't handle
-    (books guide Part 13). Every rate is a multiple of 1/8, so float is exact."""
+    """Turn Decimals into floats, because JSON can't store a Decimal."""
+    # our rates are all eighths, so a float holds them exactly
     return [{k: float(v) if isinstance(v, Decimal) else v for k, v in row.items()} for row in rows]
 
 
 def _run(query: str, params: dict | None = None) -> list[dict]:
+    """Run one query and return the rows as a list of dicts."""
     with connect() as conn:
         with conn.cursor(row_factory=dict_row) as cur:
             cur.execute(query, params)
@@ -134,8 +132,7 @@ def _run(query: str, params: dict | None = None) -> list[dict]:
 
 
 def get_tax(product: str, jurisdiction: str) -> list[dict]:
-    """The sales tax on a product in a jurisdiction: one row per matching
-    (jurisdiction, rule) pair. An empty list means no jurisdiction matched."""
+    """The tax on a drink in a place. An empty list means no place matched."""
     product = product.strip().lower()
     jurisdiction = jurisdiction.strip().lower()
     return _run(TAX_QUERY, {
@@ -147,22 +144,23 @@ def get_tax(product: str, jurisdiction: str) -> list[dict]:
 
 
 def find_jurisdictions(name: str) -> list[dict]:
-    """Every jurisdiction matching a name or alias, with its rate layers."""
+    """Every place that matches a name, with the parts of its rate."""
     name = name.strip().lower()
     return _run(JURISDICTION_QUERY, {"name": name, "name_like": _like_pattern(name)})
 
 
 def list_beverage_rules() -> list[dict]:
-    """Every beverage category with its search terms, so users can see what to type."""
+    """Every drink rule and the words that find it."""
     return _run(RULES_QUERY)
 
 
 def list_purchase_rules() -> list[dict]:
-    """The rules that depend on who is buying (shown as notes, never applied)."""
+    """Rules about who is buying. We can't know that, so the lookup never uses them."""
     return _run(PURCHASE_RULES_QUERY)
 
 
 if __name__ == "__main__":
+    # one example of each case: taxable, exempt, alias, several matches, not listed
     examples = [
         ("lemonade", "Yonkers"),
         ("milk", "St. Lawrence"),

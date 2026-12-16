@@ -3,9 +3,7 @@
 Run from the repo root:
     .venv/bin/python extract/extract_pub718.py
 
-Values are kept exactly as printed in the PDF (e.g. unicode fractions like
-"8⅜", not decimals) — this is Stage 2 (raw extraction). Interpreting or
-converting the data happens later, in Stage 3 (Transform).
+Rates stay exactly as printed ("8⅜"). transform.py turns them into numbers.
 """
 
 import pathlib
@@ -21,7 +19,7 @@ COLUMNS = ["jurisdiction", "rate", "reporting_code", "footnote_marker"]
 
 
 def split_footnote_marker(jurisdiction: str | None) -> tuple[str, str]:
-    """Pull a leading '*' (the MCTD-surcharge footnote marker) off a name."""
+    """Take the * off the front of a name. The * means the MCTD tax applies there."""
     if jurisdiction is None:
         return "", ""
     jurisdiction = jurisdiction.strip()
@@ -33,29 +31,29 @@ def split_footnote_marker(jurisdiction: str | None) -> tuple[str, str]:
 def resolve_names(
     data_rows: list[list[str | None]], group_start: int
 ) -> dict[int, str | None]:
-    """Assign a name to every non-blank cell in one column group.
+    """Match every row in one column group with its place name.
 
-    pdfplumber merges a multi-line jurisdiction cell (e.g. a county "except"
-    line plus several exception cities) into a single cell attached to the
-    first of several physical rows, leaving the rest of those rows with a
-    blank jurisdiction but their own real rate/code. Walking the column
-    top to bottom and handing out each extra line, in order, to the next
-    blank-named row undoes that merge.
+    The PDF puts a county and its cities in one cell ("St. Lawrence – except"
+    with "Ogdensburg (city)" under it), so the city's own row comes out with
+    no name. This is the bug that lost 18 city names in our first version.
     """
     names = {}
-    pending_lines: list[str] = []
+    pending_lines: list[str] = []  # city names waiting for their row
     for row_index, row in enumerate(data_rows):
         jurisdiction, rate, code = row[group_start:group_start + 3]
         if jurisdiction is None and rate is None and code is None:
             continue
         if jurisdiction is not None:
+            # the first line belongs to this row, save the rest for the rows below
             lines = jurisdiction.split("\n")
             names[row_index] = lines[0]
             pending_lines.extend(lines[1:])
         elif pending_lines:
+            # no name on this row, so it gets the next one we saved
             names[row_index] = pending_lines.pop(0)
         else:
             names[row_index] = None
+    # leftover names mean we matched something wrong
     if pending_lines:
         raise ValueError(
             f"{len(pending_lines)} extra jurisdiction line(s) {pending_lines!r} in the "
@@ -66,24 +64,22 @@ def resolve_names(
 
 
 def extract_rows(table: list[list[str | None]]) -> list[dict[str, str]]:
-    # The table is printed as three repeated (jurisdiction, rate, code)
-    # column-groups side by side, so each physical row holds up to three
-    # separate records. Row 0 is the repeated header, so we skip it.
+    # the PDF prints three lists side by side, each with a name, rate and code,
+    # so one row of the table holds up to three places. Row 0 is the header.
     data_rows = table[1:]
     group_starts = (0, 3, 6)
 
-    # Reading order: all of column 1 top to bottom, then column 2, then
-    # column 3 — not interleaved row by row the way the PDF prints them.
+    # go down the first list, then the second, then the third
     records = []
     for group_start in group_starts:
         names = resolve_names(data_rows, group_start)
         for row_index, row in enumerate(data_rows):
             jurisdiction, rate, code = row[group_start:group_start + 3]
-            # A group with nothing in any of its three cells is just blank
-            # table padding (short columns), not a data row.
+            # all three are empty, so this is just blank space in the table
             if jurisdiction is None and rate is None and code is None:
                 continue
             name = names[row_index]
+            # stop instead of saving a place with no name
             if name is None or not name.strip():
                 raise ValueError(
                     f"No jurisdiction name for rate={rate!r}, reporting_code={code!r} "
@@ -105,6 +101,7 @@ def extract_rows(table: list[list[str | None]]) -> list[dict[str, str]]:
 
 def main() -> None:
     with pdfplumber.open(RAW_PDF) as pdf:
+        # one page with one table on it
         table = pdf.pages[0].find_tables()[0].extract()
 
     records = extract_rows(table)

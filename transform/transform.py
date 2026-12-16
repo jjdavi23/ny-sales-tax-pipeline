@@ -1,14 +1,10 @@
-"""Turn the extracted CSVs into data/processed/ny_sales_tax.json (Stage 3).
+"""Turn the two CSVs into data/processed/ny_sales_tax.json.
 
 Run from the repo root:
-    .venv/bin/python transform/transform.py        (macOS / Linux)
-    .venv/Scripts/python transform/transform.py    (Windows)
+    .venv/bin/python transform/transform.py
 
-Every interpretation decision is written down in docs/schema.md. The script
-stops with a ValueError instead of guessing whenever the input doesn't look
-the way we expect (a rate it can't read, a beverage sentence we haven't
-interpreted, a CSV row nobody used, ...), so a new edition of a source can't
-slip through unnoticed.
+If something doesn't look right the script stops instead of guessing, because
+a wrong tax rate is worse than no answer. docs/schema.md explains our choices.
 """
 
 import json
@@ -22,9 +18,7 @@ PUB718_CSV = REPO_ROOT / "data" / "extracted" / "pub718_rates.csv"
 BEVERAGES_CSV = REPO_ROOT / "data" / "extracted" / "beverages.csv"
 OUT_JSON = REPO_ROOT / "data" / "processed" / "ny_sales_tax.json"
 
-# ---------------------------------------------------------------------------
-# Sources (copied from docs/source.md and data/raw/MANIFEST.md)
-# ---------------------------------------------------------------------------
+# where the data came from. The sha256 values are from data/raw/MANIFEST.md
 
 SOURCES = [
     {
@@ -49,13 +43,11 @@ SOURCES = [
         "effective_date": None,
         "downloaded_on": "2026-12-03",
         "sha256": "719485c05e7e3205ed973258c2716f0e3fd6b25937f07f97c8f4946103bc5478",
-        "scope_note": None,  # filled in from the bulletin's definition paragraph below
+        "scope_note": None,  # main() fills this in
     },
 ]
 
-# ---------------------------------------------------------------------------
-# Decision 1: rates printed with Unicode fractions become exact decimals.
-# ---------------------------------------------------------------------------
+# the PDF prints rates like 8⅜, so this is what each fraction is worth
 
 FRACTIONS = {
     "": Decimal("0"),
@@ -68,9 +60,7 @@ FRACTIONS = {
     "⅞": Decimal("0.875"),
 }
 
-# Decision 2: the layered ("tiered") rate. Every combined rate is the 4%
-# state rate, plus the local rate, plus 3/8% for the Metropolitan Commuter
-# Transportation District where the PDF marks the name with "*".
+# the tiered part: printed rate = 4% state + local + 3/8% MCTD (only if it has a *)
 STATE_RATE = Decimal("4")
 MCTD_RATE = Decimal("0.375")
 STATE_ONLY_NAME = "New York State only"
@@ -92,22 +82,20 @@ RATE_LAYERS = [
     },
 ]
 
-# Decision 3: the "see New York City" rows are aliases, not jurisdictions.
+# endings the PDF adds to some names, we use them to tell what kind of row it is
 SEE_NYC = " – see New York City"
 EXCEPT = " – except"
 CITY = " (city)"
 NYC_NAME = "New York City"
 
-# Decision 4: spelling variants people type, from our use model (docs/use-model.md).
+# other ways people might type a name
 SPELLING_VARIANTS = {
     "Saint Lawrence": "St. Lawrence",
     "NYC": NYC_NAME,
 }
 
-# ---------------------------------------------------------------------------
-# Decision 5: how we read each beverage sentence. Keyed by the exact sentence
-# from the bulletin, so if the state rewords one, the script stops.
-# ---------------------------------------------------------------------------
+# what each sentence in the bulletin means, written by hand. The key is the exact
+# sentence, so if the state ever rewords one it won't be found and the script stops
 
 BEVERAGE_RULES = {
     "fruit drinks, whether or not carbonated, that contain less than 70% natural fruit juice (for example, lemonade and cranberry juice cocktail);": {
@@ -162,7 +150,7 @@ BEVERAGE_RULES = {
     "beverages that are intended to be consumed on the premises where they are sold (for example, at a snack bar area in a food store); and": {
         "category": "Beverages consumed on the premises",
         "conditions": "Intended to be consumed where sold (for example, at a food store's snack bar)",
-        "search_terms": [],  # a rule about the sale, not a kind of product
+        "search_terms": [],  # about where you drink it, so there's nothing to search
     },
     "hot chocolate.": {
         "category": "Hot chocolate",
@@ -223,9 +211,10 @@ BEVERAGE_RULES = {
     },
 }
 
-# Decision 6: the bulletin's rule paragraphs (not the product lists).
+# the paragraphs in the bulletin, we find these two by how they start
 DEFAULT_RULE_START = "Most beverages sold by food stores"
 DEFINITION_START = "Beverages are liquids that are suitable for humans to drink."
+# these depend on who is buying, so we store them but never apply them
 PURCHASE_RULES = {
     "Bottle deposits are not subject to sales tax.": {
         "topic": "Bottle deposits",
@@ -251,8 +240,9 @@ PURCHASE_RULES = {
 
 
 def parse_rate(printed: str) -> Decimal:
-    """'8⅜' -> Decimal('8.375'). Raises ValueError for anything else."""
+    """Turn '8⅜' into 8.375."""
     printed = printed.strip()
+    # split it into the whole number and the fraction
     whole = printed.rstrip("".join(FRACTIONS))
     fraction = printed[len(whole):]
     if not whole.isdigit() or fraction not in FRACTIONS:
@@ -261,24 +251,26 @@ def parse_rate(printed: str) -> Decimal:
 
 
 def to_number(value: Decimal) -> int | float:
-    """JSON number for an exact rate. Every rate is a multiple of 1/8, which a
-    float represents exactly, so nothing is lost."""
+    """Turn a Decimal into a normal number, since JSON doesn't have Decimals."""
     if value == value.to_integral_value():
         return int(value)
     as_float = float(value)
+    # make sure the float didn't round anything
     if Decimal(as_float) != value:
         raise ValueError(f"{value} can't be written exactly as a JSON number")
     return as_float
 
 
 def build_jurisdictions(pub718: pd.DataFrame) -> tuple[list[dict], list[dict]]:
+    """Turn the rate rows into places, plus a list of their other names."""
     jurisdictions: list[dict] = []
     aliases: list[dict] = []
-    current_county: str | None = None   # reporting code of the last "– except" county
+    current_county: str | None = None   # the county the next cities belong to
     used_rows = 0
 
     for row in pub718.itertuples(index=False):
         printed_name = row.jurisdiction
+        # "Brooklyn – see New York City" is just another name for NYC
         if printed_name.endswith(SEE_NYC):
             if row.rate or row.reporting_code:
                 raise ValueError(f"Alias row {printed_name!r} has its own rate or code")
@@ -293,12 +285,14 @@ def build_jurisdictions(pub718: pd.DataFrame) -> tuple[list[dict], list[dict]]:
         combined = parse_rate(row.rate)
         in_mctd = row.footnote_marker == "*"
 
+        # work out if this row is the state, NYC, another city or a county
         if printed_name == STATE_ONLY_NAME:
             kind, name, county_code = "state", printed_name, None
             if in_mctd or combined != STATE_RATE:
                 raise ValueError("The state-only row should be exactly 4% with no MCTD")
             current_county = None
         elif printed_name == NYC_NAME:
+            # NYC covers five counties, so it doesn't belong to one
             kind, name, county_code = "city", NYC_NAME, None
             current_county = None
         elif printed_name.endswith(CITY):
@@ -308,12 +302,14 @@ def build_jurisdictions(pub718: pd.DataFrame) -> tuple[list[dict], list[dict]]:
         else:
             kind, county_code = "county", None
             if printed_name.endswith(EXCEPT):
+                # the cities in this county are the next rows, so remember its code
                 name = printed_name[: -len(EXCEPT)]
                 current_county = code
             else:
                 name = printed_name
                 current_county = None
 
+        # the PDF only gives the total, so subtract the other parts to get the local rate
         local = combined - STATE_RATE - (MCTD_RATE if in_mctd else 0)
         if not Decimal("0") <= local <= Decimal("5"):
             raise ValueError(f"Local rate {local} for {printed_name!r} is out of range")
@@ -339,27 +335,28 @@ def build_jurisdictions(pub718: pd.DataFrame) -> tuple[list[dict], list[dict]]:
         })
         used_rows += 1
 
+    # make sure we didn't skip any rows
     if used_rows != len(pub718):
         raise ValueError(f"Used {used_rows} of {len(pub718)} Publication 718 rows")
 
-    # Every "– except" county must have at least one city under it.
+    # a county that says "except" should have at least one city after it
     for j in jurisdictions:
         if j["has_city_exceptions"] and not any(c["county_code"] == j["reporting_code"] for c in jurisdictions):
             raise ValueError(f"{j['name_as_printed']!r} has no cities after it")
 
-    # The MCTD is defined by county, so a city's "*" must match its county's.
-    # (The database stores membership once per county; see docs/normalization.md.)
+    # a city is in the MCTD if its county is, so the two should always agree.
+    # this is why the database only stores it once per county
     by_code = {j["reporting_code"]: j for j in jurisdictions}
     for j in jurisdictions:
         if j["county_code"] and j["in_mctd"] != by_code[j["county_code"]]["in_mctd"]:
             raise ValueError(f"{j['name_as_printed']!r} and its county disagree about the MCTD")
 
-    # Names repeat (Oneida, Oswego), so codes are the key; check codes don't.
+    # names can repeat (Oneida is a county and a city) but codes can't
     codes = [j["reporting_code"] for j in jurisdictions]
     if len(codes) != len(set(codes)):
         raise ValueError("A reporting code appears twice")
 
-    # Turn alias target names into reporting codes, and add the spelling variants.
+    # point each alias at the code of the place it means
     by_name: dict[str, list[str]] = {}
     for j in jurisdictions:
         by_name.setdefault(j["name"], []).append(j["reporting_code"])
@@ -377,6 +374,7 @@ def build_jurisdictions(pub718: pd.DataFrame) -> tuple[list[dict], list[dict]]:
 
 
 def build_rules(beverages: pd.DataFrame) -> tuple[list[dict], dict, list[dict], str]:
+    """Turn the bulletin's sentences into drink rules and purchase rules."""
     beverage_rules: list[dict] = []
     purchase_rules: list[dict] = []
     default_rule = None
@@ -385,6 +383,7 @@ def build_rules(beverages: pd.DataFrame) -> tuple[list[dict], dict, list[dict], 
 
     for row in beverages.itertuples(index=False):
         sentence = row.original_sentence
+        # rows from the two product lists already say taxable or nontaxable
         if row.taxable_or_exempt in ("Taxable", "Nontaxable"):
             if sentence not in BEVERAGE_RULES:
                 raise ValueError(f"No interpretation written for: {sentence!r}")
@@ -398,6 +397,7 @@ def build_rules(beverages: pd.DataFrame) -> tuple[list[dict], dict, list[dict], 
                 "source_sentence": sentence,
                 "source_id": "tb-st-65",
             })
+        # "most beverages are taxed", which we use for any drink that isn't listed
         elif sentence.startswith(DEFAULT_RULE_START):
             default_rule = {
                 "rule_id": 0,
@@ -416,6 +416,7 @@ def build_rules(beverages: pd.DataFrame) -> tuple[list[dict], dict, list[dict], 
             raise ValueError(f"No interpretation written for: {sentence!r}")
         used_rows += 1
 
+    # same idea as before: use every row, and every rule we wrote
     if used_rows != len(beverages):
         raise ValueError(f"Used {used_rows} of {len(beverages)} beverage rows")
     if default_rule is None or definition is None:
@@ -432,6 +433,7 @@ def build_rules(beverages: pd.DataFrame) -> tuple[list[dict], dict, list[dict], 
 
 
 def main() -> None:
+    # dtype=str keeps the leading zeros in codes like 0021
     pub718 = pd.read_csv(PUB718_CSV, dtype=str, keep_default_na=False, encoding="utf-8")
     beverages = pd.read_csv(BEVERAGES_CSV, dtype=str, keep_default_na=False, encoding="utf-8")
 
@@ -450,6 +452,7 @@ def main() -> None:
     }
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT_JSON, "w", encoding="utf-8", newline="\n") as f:
+        # ensure_ascii=False keeps 8⅞ readable in the file
         json.dump(data, f, indent=4, ensure_ascii=False)
         f.write("\n")
 

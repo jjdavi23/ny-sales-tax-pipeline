@@ -1,12 +1,10 @@
-"""Check data/processed/ny_sales_tax.json against the raw sources (Step 17.1).
+"""Check our JSON against the original PDF and web page.
 
-Run from the repo root after transform/transform.py:
-    .venv/bin/python transform/check_json.py        (macOS / Linux)
-    .venv/Scripts/python transform/check_json.py    (Windows)
+Run from the repo root, after transform/transform.py:
+    .venv/bin/python transform/check_json.py
 
-This deliberately does NOT reuse transform.py's code: it reads the PDF and HTML
-in data/raw/ again and checks the JSON against them, so a bug in the transform
-can't hide itself. It raises ValueError on the first problem it finds.
+It doesn't reuse any code from transform.py on purpose. If both used the same
+code, a bug would show up in both and we'd never notice it.
 """
 
 import json
@@ -28,22 +26,24 @@ TOP_LEVEL_KEYS = ["sources", "rate_layers", "jurisdictions", "aliases",
 
 
 def check(condition: bool, message: str) -> None:
+    """Stop the script with a message if something isn't true."""
     if not condition:
         raise ValueError(message)
 
 
 def printed_to_decimal(printed: str) -> Decimal:
-    """An independent reading of a printed rate, using Unicode's own value for
-    each fraction character (unicodedata.numeric('⅜') == 0.375)."""
+    """Turn '8⅜' into 8.375, a different way than transform.py does it."""
     whole = "".join(ch for ch in printed if ch.isdigit())
     fraction = "".join(ch for ch in printed if not ch.isdigit())
     value = Decimal(whole)
     if fraction:
+        # Python already knows that the character ⅜ is worth 0.375
         value += Decimal(str(unicodedata.numeric(fraction)))
     return value
 
 
 def squash(text: str) -> str:
+    """Turn any run of spaces and newlines into one space."""
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -53,15 +53,14 @@ def main() -> None:
     with pdfplumber.open(RAW_PDF) as pdf:
         pdf_text = pdf.pages[0].extract_text()
     with open(RAW_HTML, encoding="utf-8") as f:
-        # get_text() with no separator, so a link inside a sentence doesn't
-        # gain spaces around it ("Form ST-120 , Resale Certificate .").
+        # plain get_text(), because get_text(" ") adds extra spaces around links
         html_text = squash(BeautifulSoup(f, "html.parser").get_text())
 
     check(list(data) == TOP_LEVEL_KEYS, f"Top-level keys are {list(data)}")
     layers = {layer["layer"]: Decimal(str(layer["rate"])) for layer in data["rate_layers"]}
     check(layers == {"state": Decimal("4"), "mctd": Decimal("0.375")}, f"Rate layers are {layers}")
 
-    # --- Jurisdictions -----------------------------------------------------
+    # the places: 1 state + 57 counties + 19 cities
     jurisdictions = data["jurisdictions"]
     by_code = {j["reporting_code"]: j for j in jurisdictions}
     check(len(by_code) == len(jurisdictions) == 77, f"{len(jurisdictions)} jurisdictions, expected 77")
@@ -72,23 +71,26 @@ def main() -> None:
     for j in jurisdictions:
         rate = j["rate"]
         star = "*" if j["in_mctd"] else ""
+        # rebuild the row the way the PDF prints it, then look for it in the PDF
         printed_row = f"{star}{j['name_as_printed']} {rate['as_printed']} {j['reporting_code']}"
         check(printed_row in pdf_text, f"Not found in the PDF: {printed_row!r}")
 
         combined = Decimal(str(rate["combined"]))
         check(combined == printed_to_decimal(rate["as_printed"]),
               f"{j['name']}: {rate['as_printed']} is not {combined}")
+        # state + local + MCTD has to equal the printed rate
         parts = Decimal(str(rate["state"])) + Decimal(str(rate["local"])) + Decimal(str(rate["mctd"]))
         check(parts == combined, f"{j['name']}: layers add up to {parts}, not {combined}")
         check(Decimal(str(rate["mctd"])) == (layers["mctd"] if j["in_mctd"] else 0),
               f"{j['name']}: MCTD part doesn't match its * marker")
+        # a city has to point to a real county
         if j["county_code"] is not None:
             county = by_code.get(j["county_code"])
             check(j["kind"] == "city" and county is not None and county["kind"] == "county",
                   f"{j['name']}: bad county_code {j['county_code']}")
             check(county["in_mctd"] == j["in_mctd"], f"{j['name']}: MCTD differs from its county")
 
-    # --- Aliases: the 8 "see New York City" rows ---------------------------
+    # the 8 rows that just say "see New York City"
     pub_aliases = [a for a in data["aliases"] if a["origin"] == "Publication 718"]
     check(len(pub_aliases) == 8, f"{len(pub_aliases)} Publication 718 aliases, expected 8")
     for a in pub_aliases:
@@ -97,7 +99,7 @@ def main() -> None:
         check(a["reporting_code"] in by_code, f"Alias {a['alias']!r} points nowhere")
     check(len(jurisdictions) + len(pub_aliases) == 85, "Not all 85 Publication 718 rows are accounted for")
 
-    # --- Rules: every sentence must appear in the bulletin, exactly ---------
+    # every rule's sentence has to be in the bulletin word for word
     rules = data["beverage_rules"] + [data["default_rule"]] + data["purchase_rules"]
     for r in rules:
         check(bool(r["source_sentence"]), f"Rule {r['rule_id']} has no source sentence")
@@ -110,7 +112,7 @@ def main() -> None:
     for r in beverage_rules:
         check(all(t == t.lower() for t in r["search_terms"]), f"Rule {r['rule_id']}: terms must be lowercase")
 
-    # --- Sources: checksums match the manifest -------------------------------
+    # the checksums have to match the files we downloaded
     manifest = (REPO_ROOT / "data" / "raw" / "MANIFEST.md").read_text(encoding="utf-8")
     for s in data["sources"]:
         check(s["sha256"] in manifest, f"{s['source_id']}: checksum isn't in MANIFEST.md")
